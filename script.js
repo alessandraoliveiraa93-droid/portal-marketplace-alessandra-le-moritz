@@ -75,7 +75,7 @@ function renderRevenueDashboard() {
     return `
       <article class="revenue-row">
         <div class="revenue-row-head">
-          <span class="revenue-channel-name">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
+          <span class="revenue-channel-name"><img class="channel-logo goal-logo" src="${channels.find(c=>c.id===channel.id).logo}" alt="">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
           <span class="revenue-attainment">${percentage(channel.attainment)}</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
@@ -93,7 +93,7 @@ function renderRevenueDashboard() {
   }).join('');
 }
 
-renderRevenueDashboard();
+
 
 
 const teamDrawer = document.querySelector('#teamDrawer');
@@ -125,9 +125,10 @@ document.addEventListener('keydown', event => {
 const channels = [
   { id: 'ml', name: 'Mercado Livre', short: 'ML', logo: 'https://cdn.simpleicons.org/mercadolibre/2D3277', description: 'Performance, operação Full e estratégia comercial.', accent: '#987d19', soft: '#fbf2bf' },
   { id: 'tiktok', name: 'TikTok Shop', short: 'TT', logo: 'https://cdn.simpleicons.org/tiktok/000000', description: 'Conteúdo, lives, afiliados e conversão.', accent: '#373036', soft: '#eee8ed' },
-  { id: 'shopee', name: 'Shopee', short: 'SH', logo: 'https://cdn.simpleicons.org/shopee/EE4D2D', description: 'Campanhas, cupons, mídia e crescimento.', accent: '#b44d36', soft: '#f9ddd3' },
-  { id: 'amazon', name: 'Amazon', short: 'AZ', logo: 'https://cdn.simpleicons.org/amazon/FF9900', description: 'Catálogo, rentabilidade e desenvolvimento do canal.', accent: '#3d6e8b', soft: '#dcebf2' }
+  { id: 'shopee', name: 'Shopee', short: 'SH', logo: 'shopee.svg', description: 'Campanhas, cupons, mídia e crescimento.', accent: '#b44d36', soft: '#f9ddd3' },
+  { id: 'amazon', name: 'Amazon', short: 'AZ', logo: 'amazon.svg', description: 'Catálogo, rentabilidade e desenvolvimento do canal.', accent: '#3d6e8b', soft: '#dcebf2' }
 ];
+renderRevenueDashboard();
 
 
 const dailyRoutines = {

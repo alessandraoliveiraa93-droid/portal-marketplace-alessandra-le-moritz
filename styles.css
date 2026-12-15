@@ -299,3 +299,5 @@ nav a { padding: 6px 0; }
 .abc textarea{width:100%;padding:10px;border:1px solid #ccb9d8;border-radius:8px}
 .abc button{color:white;background:#592c73;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;margin-top:8px}
 @media(max-width:500px){.abc small{display:block;float:none;margin:4px 0}}
+
+.revenue-channel-name .goal-logo{width:22px;height:22px;vertical-align:middle;margin-right:8px;object-fit:contain}
