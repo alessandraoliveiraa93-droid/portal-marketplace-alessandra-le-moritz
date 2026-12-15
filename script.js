@@ -48,16 +48,14 @@ function renderRevenueDashboard() {
       <div>
         <span class="summary-label">Faturamento realizado</span>
         <strong class="summary-value">${currency.format(total.actual)}</strong>
-        <p class="summary-sub">14/12 · ${currency.format(total.daily)}</p>
+        <p class="summary-sub">Em 14/12 · ${currency.format(total.daily)}</p>
       </div>
-      <div class="attainment-ring" style="--progress:${Math.min(total.attainment, 100) * 3.6}deg" aria-label="${percentage(total.attainment)} da meta">
-        <strong>${percentage(total.attainment)}</strong>
-      </div>
+      <strong class="total-rate">${percentage(total.attainment)} da meta</strong>
     </article>
     <article class="summary-card">
       <span class="summary-label">Meta total</span>
       <strong class="summary-value">${currency.format(total.goal)}</strong>
-      <p class="summary-sub">Dezembro de 2026</p>
+      <p class="summary-sub">Dezembro de 2026 · 31 dias</p>
     </article>
     <article class="summary-card">
       <span class="summary-label">Falta para a meta</span>
@@ -78,7 +76,7 @@ function renderRevenueDashboard() {
       <article class="revenue-row">
         <div class="revenue-row-head">
           <span class="revenue-channel-name">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small></span>
-          <span class="revenue-attainment">${percentage(channel.attainment)} atingido</span>
+          <span class="revenue-attainment">${percentage(channel.attainment)}</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
           <span class="revenue-bar-projection" style="width:${projectionWidth}%"></span>
@@ -174,33 +172,23 @@ const dialog = document.querySelector('#channelDialog');
 const dialogContent = document.querySelector('#dialogContent');
 
 grid.innerHTML = channels.map(channel => `
-  <article class="channel-card" tabindex="0" role="button" aria-label="Abrir ${channel.name}" style="--accent:${channel.accent};--accent-soft:${channel.soft}" data-channel="${channel.id}">
-    <div class="card-top"><span class="channel-icon"><img class="channel-logo" src="${channel.logo}" alt="Logo ${channel.name}"></span><span class="arrow">↗</span></div>
-    <h3>${channel.name}</h3><p>${channel.description}</p>
-    <div class="card-meta"><span>Metas</span><span>Campanhas</span><span>Documentos</span></div>
-  </article>`).join('') + `
-  <article class="channel-card utility-card" tabindex="0" role="button" id="teamAccessButton" aria-label="Abrir rotinas do time" style="--accent:#8d4f62;--accent-soft:#f0d9e0">
-    <div class="card-top"><span class="channel-icon">RT</span><span class="arrow">＋</span></div>
-    <h3>Rotinas do time</h3><p>Atividades recorrentes organizadas por responsável.</p>
-    <div class="card-meta"><span>Jéssica</span><span>Alessandra</span></div>
-  </article>
-  <article class="channel-card utility-card" tabindex="0" role="button" id="agendaAccessButton" aria-label="Abrir calendário de campanhas" style="--accent:#6e568d;--accent-soft:#e8def3">
-    <div class="card-top"><span class="channel-icon">CA</span><span class="arrow">＋</span></div>
-    <h3>Campanhas</h3><p>Calendário comercial, datas importantes e ações planejadas.</p>
-    <div class="card-meta"><span>Calendário</span><span>Planejamento</span></div>
-  </article>`;
-
+  <button class="channel-card" type="button" data-channel="${channel.id}">
+    <img class="channel-logo" src="${channel.logo}" alt="">
+    ${channel.name}<span aria-hidden="true">↗</span>
+  </button>`).join('') + `
+  <button type="button" class="channel-card" id="teamAccessButton">Rotinas do time<span aria-hidden="true">↗</span></button>
+  <button type="button" class="channel-card" id="agendaAccessButton">Campanhas<span aria-hidden="true">↗</span></button>`;
 
 function openAgenda() {
   dialogContent.innerHTML = `
     <div class="dialog-head" style="--soft:#e8def3">
-      <span class="channel-icon" style="background:#e8def3;color:#6e568d">CA</span>
+      
       <h2>Campanhas</h2>
       <p>Calendário comercial, datas importantes e ações planejadas.</p>
     </div>
     <div class="dialog-body">
       <div class="empty-panel" style="grid-column:1 / -1">
-        <span class="empty-icon">✦</span>
+        
         <div><strong>Calendário pronto para receber suas campanhas</strong><p>As datas serão incluídas conforme o planejamento comercial.</p></div>
       </div>
     </div>`;
@@ -208,13 +196,7 @@ function openAgenda() {
 }
 
 document.querySelector('#teamAccessButton').addEventListener('click', openTeamDrawer);
-document.querySelector('#teamAccessButton').addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') openTeamDrawer();
-});
 document.querySelector('#agendaAccessButton').addEventListener('click', openAgenda);
-document.querySelector('#agendaAccessButton').addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') openAgenda();
-});
 
 function openChannel(id) {
   const channel = channels.find(item => item.id === id);
@@ -223,7 +205,7 @@ function openChannel(id) {
 
   dialogContent.innerHTML = `
     <div class="dialog-head" style="--soft:${channel.soft}">
-      <span class="channel-icon" style="background:${channel.soft};color:${channel.accent}"><img class="channel-logo" src="${channel.logo}" alt="Logo ${channel.name}"></span>
+      <span class="channel-icon"><img class="channel-logo" src="${channel.logo}" alt="Logo ${channel.name}"></span>
       <h2>${channel.name}</h2><p>${channel.description}</p>
     </div>
 
@@ -251,9 +233,6 @@ grid.addEventListener('click', event => {
   const card = event.target.closest('[data-channel]');
   if (card) openChannel(card.dataset.channel);
 });
-grid.addEventListener('keydown', event => {
-  if ((event.key === 'Enter' || event.key === ' ') && event.target.dataset.channel) openChannel(event.target.dataset.channel);
-});
 document.querySelector('.close-button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 document.querySelector('.menu-button').addEventListener('click', event => {
@@ -261,3 +240,46 @@ document.querySelector('.menu-button').addEventListener('click', event => {
   header.classList.toggle('open');
   event.currentTarget.setAttribute('aria-expanded', header.classList.contains('open'));
 });
+
+document.querySelector('nav').addEventListener('click', () => {
+  document.querySelector('.topbar').classList.remove('open');
+  document.querySelector('.menu-button').setAttribute('aria-expanded', 'false');
+});
+
+// Each group is normalized to its own total. The two bands share a 60-unit stack.
+function flowBand(start, end, height, color) {
+  const bottom = start + height;
+  const targetBottom = end + height;
+  return `<path fill="${color}" d="M0 ${start} C110 ${start} 130 ${end} 240 ${end}
+    V${targetBottom} C130 ${targetBottom} 110 ${bottom} 0 ${bottom} Z"/>`;
+}
+
+function renderPurchaseFlows() {
+  const container = document.getElementById('purchaseFlows');
+  const table = container.closest('.ret-report').querySelector('.breakdown table');
+  const formatCount = new Intl.NumberFormat('pt-BR');
+  const formatShare = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 1 });
+  const sources = Array.from(table.tHead.rows[0].cells).slice(1);
+  container.innerHTML = sources.map((source, index) => {
+    const column = index + 1;
+    const readCount = row => Number(row.cells[column].textContent.replaceAll('.', ''));
+    const total = readCount(table.tFoot.rows[0]);
+    const marketplace = readCount(table.tBodies[0].rows[0]);
+    const share = marketplace / total;
+    const height = 60 * share;
+    return `
+      <article class="flow">
+        <div class="origin"><strong>${source.textContent}</strong><span>${formatCount.format(total)} segundas compras</span></div>
+        <svg viewBox="0 0 240 140" preserveAspectRatio="none" aria-hidden="true">
+          ${flowBand(40, 35 - height / 2, height, 'var(--wine)')}
+          ${flowBand(40 + height, 105 - (60 - height) / 2, 60 - height, 'var(--teal)')}
+        </svg>
+        <div class="destinations">
+          <div><span class="category">Marketplace (ML)</span><strong>${formatShare.format(share)}</strong><span>${formatCount.format(marketplace)}</span></div>
+          <div><span class="category">Outras atribuições</span><strong>${formatShare.format(1 - share)}</strong><span>${formatCount.format(total - marketplace)}</span></div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+renderPurchaseFlows();
