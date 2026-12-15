@@ -1,21 +1,37 @@
+const daysReported = 14;
+const daysInMonth = 31;
+const remainingDays = daysInMonth - daysReported;
+
+// Faturamento teórico das abas de marketplaces, em reais, até 14/12/2026.
+const channelResults = [
+  { id: 'ml', name: 'Mercado Livre', goal: 1510000, actual: 488622.43, daily: 49765.20 },
+  { id: 'shopee', name: 'Shopee', goal: 400000, actual: 107538.30, daily: 10695.00 },
+  { id: 'amazon', name: 'Amazon', goal: 90000, actual: 19610.18, daily: 908.98 },
+  { id: 'tiktok', name: 'TikTok Shop', goal: 400000, actual: 257011.42, daily: 28315.36 }
+];
+
+function calculateRevenue(result) {
+  const gap = Math.max(0, result.goal - result.actual);
+  const projection = result.actual / daysReported * daysInMonth;
+  return {
+    ...result,
+    gap,
+    projection,
+    dailyGoal: remainingDays ? gap / remainingDays : 0,
+    attainment: result.actual / result.goal * 100,
+    projectedAttainment: projection / result.goal * 100
+  };
+}
+
+const totals = channelResults.reduce((sum, channel) => ({
+  actual: sum.actual + channel.actual,
+  goal: sum.goal + channel.goal,
+  daily: sum.daily + channel.daily
+}), { actual: 0, goal: 0, daily: 0 });
+
 const revenueDashboard = {
-  referenceDate: '22/11/2026',
-  remainingDays: 8,
-  total: {
-    goal: 2400000,
-    actual: 1132856.19,
-    gap: 1267143.81,
-    dailyGoal: 158392.98,
-    projection: 1596297.37,
-    attainment: 47.20,
-    projectedAttainment: 66.51
-  },
-  channels: [
-    { id: 'ml', name: 'Mercado Livre', goal: 1510000, actual: 736008.19, gap: 773991.81, dailyGoal: 96748.98, projection: 1037102.45, attainment: 48.74 },
-    { id: 'shopee', name: 'Shopee', goal: 400000, actual: 129923.05, gap: 270076.95, dailyGoal: 33759.62, projection: 183073.39, attainment: 32.48 },
-    { id: 'amazon', name: 'Amazon', goal: 90000, actual: 55554.56, gap: 34445.44, dailyGoal: 4305.68, projection: 78281.43, attainment: 61.73 },
-    { id: 'tiktok', name: 'TikTok Shop', goal: 400000, actual: 211370.39, gap: 188629.61, dailyGoal: 23578.70, projection: 297840.10, attainment: 52.84 }
-  ]
+  total: calculateRevenue(totals),
+  channels: channelResults.map(calculateRevenue)
 };
 
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -32,7 +48,7 @@ function renderRevenueDashboard() {
       <div>
         <span class="summary-label">Faturamento realizado</span>
         <strong class="summary-value">${currency.format(total.actual)}</strong>
-        <p class="summary-sub">de ${currency.format(total.goal)} em meta</p>
+        <p class="summary-sub">14/12 · ${currency.format(total.daily)}</p>
       </div>
       <div class="attainment-ring" style="--progress:${Math.min(total.attainment, 100) * 3.6}deg" aria-label="${percentage(total.attainment)} da meta">
         <strong>${percentage(total.attainment)}</strong>
@@ -41,17 +57,17 @@ function renderRevenueDashboard() {
     <article class="summary-card">
       <span class="summary-label">Meta total</span>
       <strong class="summary-value">${currency.format(total.goal)}</strong>
-      <p class="summary-sub">Novembro de 2026</p>
+      <p class="summary-sub">Dezembro de 2026</p>
     </article>
     <article class="summary-card">
-      <span class="summary-label">Desvio para a meta</span>
+      <span class="summary-label">Falta para a meta</span>
       <strong class="summary-value">${currency.format(total.gap)}</strong>
-      <p class="summary-sub">valor ainda não alcançado</p>
+      <p class="summary-sub">${currency.format(total.dailyGoal)} por dia até 31/12</p>
     </article>
     <article class="summary-card">
       <span class="summary-label">Projeção do mês</span>
       <strong class="summary-value">${currency.format(total.projection)}</strong>
-      <p class="summary-sub">${percentage(total.projectedAttainment)} da meta projetada</p>
+      <p class="summary-sub">${percentage(total.projectedAttainment)} da meta mensal</p>
     </article>
   `;
 
@@ -61,7 +77,7 @@ function renderRevenueDashboard() {
     return `
       <article class="revenue-row">
         <div class="revenue-row-head">
-          <span class="revenue-channel-name">${channel.name}</span>
+          <span class="revenue-channel-name">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small></span>
           <span class="revenue-attainment">${percentage(channel.attainment)} atingido</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
@@ -71,7 +87,7 @@ function renderRevenueDashboard() {
         <div class="revenue-metrics">
           <div class="revenue-metric"><span>Meta</span><strong>${currency.format(channel.goal)}</strong></div>
           <div class="revenue-metric"><span>Realizado</span><strong>${currency.format(channel.actual)}</strong></div>
-          <div class="revenue-metric negative"><span>Desvio</span><strong>-${currency.format(channel.gap)}</strong></div>
+          <div class="revenue-metric negative"><span>Falta</span><strong>${currency.format(channel.gap)}</strong></div>
           <div class="revenue-metric"><span>Projeção</span><strong>${currency.format(channel.projection)}</strong></div>
         </div>
       </article>
@@ -213,7 +229,7 @@ function openChannel(id) {
 
     <div class="channel-kpis">
       <div class="channel-kpi meta-monthly"><span>Meta mensal</span><strong>${currency.format(performance.goal)}</strong></div>
-      <div class="channel-kpi daily-needed"><span>Meta diária necessária</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
+      <div class="channel-kpi daily-needed"><span>Meta diária de 15 a 31/12</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
       <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong></div>
       <div class="channel-kpi attainment"><span>Atingimento</span><strong>${percentage(performance.attainment)}</strong></div>
       <div class="channel-kpi projection"><span>Projeção</span><strong>${currency.format(performance.projection)}</strong></div>
