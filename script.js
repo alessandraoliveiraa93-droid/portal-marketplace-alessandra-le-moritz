@@ -101,6 +101,7 @@ const teamOverlay = document.querySelector('#teamOverlay');
 const teamClose = document.querySelector('#teamClose');
 
 function openTeamDrawer() {
+  teamDrawer.inert = false;
   teamDrawer.classList.add('open');
   teamDrawer.setAttribute('aria-hidden', 'false');
   teamOverlay.hidden = false;
@@ -108,6 +109,8 @@ function openTeamDrawer() {
 }
 
 function closeTeamDrawer() {
+  if (teamDrawer.contains(document.activeElement)) document.getElementById('teamAccessButton').focus();
+  teamDrawer.inert = true;
   teamDrawer.classList.remove('open');
   teamDrawer.setAttribute('aria-hidden', 'true');
   teamOverlay.hidden = true;
@@ -306,7 +309,7 @@ const menuLinks = document.querySelectorAll('#mainNav a');
 
 function showPage() {
   const hash = location.hash.slice(1);
-  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais' };
+  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais' };
   const requested = aliases[hash] || hash;
   const page = pages.find(item => item.dataset.page === requested) || pages[0];
   const home = page.dataset.page === 'inicio';
@@ -325,6 +328,10 @@ function showPage() {
   heading.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (hash === 'agenda') openAgenda();
+  if (hash === 'jessica') {
+    document.getElementById('jessicaRoutine').open = true;
+    openTeamDrawer();
+  }
 }
 
 window.addEventListener('hashchange', showPage);

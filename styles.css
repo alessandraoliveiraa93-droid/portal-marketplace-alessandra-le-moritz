@@ -84,13 +84,13 @@ dialog::backdrop { background: #221a20a6; }
 .dialog-head p, .info-block p, .empty-panel p { color: var(--muted); margin-top: 6px; }
 .routine-list { padding-left: 20px; line-height: 1.9; }
 .team-overlay { position:fixed; inset:0; z-index:30; background:rgba(26,31,37,.38); backdrop-filter:blur(3px); }
-.team-drawer { position:fixed; border-left:2px solid var(--rose-deep); top:0; right:0; z-index:31; width:min(460px, 100%); height:100dvh; padding:34px; background:#f8f9fa; box-shadow:-22px 0 60px rgba(30,35,41,.2); transform:translateX(105%); transition:transform .28s ease; overflow-y:auto; }
+.team-drawer { position:fixed; border-left:2px solid var(--rose-deep); top:0; right:0; z-index:31; width:min(560px, 100%); height:100dvh; padding:34px; background:#f8f9fa; box-shadow:-22px 0 60px rgba(30,35,41,.2); transform:translateX(105%); transition:transform .28s ease; overflow-y:auto; }
 .team-drawer.open { transform:translateX(0); }
 .team-drawer-head { display:flex; align-items:flex-start; justify-content:space-between; gap:22px; }
 .team-drawer-head h2 { margin-top:8px; font-size:32px; letter-spacing:-.035em; }
 .team-close { width:40px; height:40px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--rose-dark); font-size:25px; cursor:pointer; }
 .team-drawer-intro { margin:18px 0 26px; color:var(--muted); font-size:15px; line-height:1.6; }
-.team-accordions { display:grid; gap:12px; }
+.team-accordions { display:grid; grid-template-columns: minmax(0,1fr); gap:12px; }
 .team-accordion { border:1px solid var(--line); border-radius:6px; background:#fff; overflow:hidden; }
 .team-accordion summary { display:flex; align-items:center; gap:13px; padding:18px; cursor:pointer; list-style:none; }
 .team-accordion summary::-webkit-details-marker { display:none; }
@@ -103,9 +103,6 @@ dialog::backdrop { background: #221a20a6; }
 .drawer-person small { margin-top:3px; color:var(--muted); font-size:13px; }
 .drawer-chevron { color:#68727d; font-size:22px; transition:transform .2s; }
 .team-accordion[open] .drawer-chevron { transform:rotate(180deg); }
-.drawer-routine-list { display:grid; gap:8px; margin:0; padding:0 18px 18px; list-style:none; }
-.drawer-routine-list li { position:relative; padding:12px 13px 12px 37px; border-radius:6px; background:#f1f3f5; font-size:14px; line-height:1.4; }
-.drawer-routine-list li::before { content:"✓"; position:absolute; left:14px; color:var(--rose-dark); font-weight:800; }
 .drawer-empty { margin:0 18px 18px; padding:18px; border:1px dashed #c5cbd1; border-radius:6px; background:#f6f7f8; }
 .drawer-empty strong { display:block; font-size:14px; }
 .drawer-empty p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
@@ -250,4 +247,42 @@ nav a { padding: 6px 0; }
   .home-hero { padding: 20px; }
   #mainNav { font-size: 13px; gap: 7px; }
   #homeRevenue div { flex-wrap: wrap; }
+}
+
+/* Agenda da assistente */
+.routine { padding: 0 18px 18px; }
+.routine-period, .routine-heading { display: flex; align-items: center; gap: 8px; }
+.routine-period strong { flex: 1; text-align: center; font-size: 15px; }
+.routine button, #routineWeek {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--purple);
+  font: inherit;
+  cursor: pointer;
+}
+.routine-period button { min-width: 36px; height: 36px; font-size: 21px; }
+#routineToday { padding: 0 10px; font-size: 13px; font-weight: 700; }
+#routineWeek { width: 100%; padding: 10px; font-size: 14px; font-weight: 700; margin: 12px 0; }
+#routineDays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+#routineDays button { display: grid; justify-items: center; padding: 6px 0; font-size: 12px; }
+#routineDays b { font-size: 17px; }
+#routineDays small { font-size: 11px; }
+#routineDays .complete { background: #e8f4ef; color: #215c47; }
+#routineDays [aria-pressed="true"] { background: var(--purple); color: white; }
+.routine-heading { justify-content: space-between; margin-top: 20px; }
+.routine-heading h3 { font-size: 17px; color: var(--purple); }
+#routineProgress { font-weight: 700; font-size: 13px; }
+#routineDate, #saveStatus { font-size: 13px; color: var(--muted); margin: 3px 0 8px; }
+.routine label { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px; }
+.routine input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--purple); cursor: pointer; }
+.routine input:checked + span { text-decoration: line-through; color: var(--muted); }
+.routine label:hover { background: var(--cream); }
+#saveStatus { margin: 14px 0 0; font-size: 12px; }
+@media (max-width: 480px) {
+  .team-drawer { padding: 14px; }
+  .routine { padding: 0 10px 14px; }
+  .routine-period { gap: 4px; }
+  .routine-period strong { font-size: 13px; }
+  #routineDays { gap: 3px; }
 }

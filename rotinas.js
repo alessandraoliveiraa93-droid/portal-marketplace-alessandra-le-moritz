@@ -1,0 +1,146 @@
+(() => {
+  const daily = [
+    ['cpa', 'Preencher CPA'],
+    ['precos', 'Conferir preços De/Por'],
+    ['estoque', 'Conferir anúncios inativos por falta de estoque'],
+    ['reputacao', 'Conferir a reputação da conta']
+  ];
+  const weekly = [['revisao', 'Conferir as pendências da semana']];
+  const prefix = 'le-moritz:jessica:';
+  const get = id => document.getElementById(id);
+  const weekPicker = get('routineWeek');
+  const days = get('routineDays');
+  const status = get('saveStatus');
+  const memory = new Map();
+  const dateFormat = options => new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', ...options });
+  const monthLabel = dateFormat({ month: 'long', year: 'numeric' });
+  const dayLabel = dateFormat({ weekday: 'long', day: 'numeric', month: 'long' });
+  const shortDate = dateFormat({ day: '2-digit', month: '2-digit' });
+  const iso = date => date.toISOString().slice(0, 10);
+  const weekday = date => (date.getUTCDay() + 6) % 7;
+  const shift = (date, offset) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + offset));
+  const capitalize = value => value[0].toUpperCase() + value.slice(1);
+
+  function today() {
+    const local = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    return new Date(local + 'T00:00:00Z');
+  }
+
+  let selected = today();
+  function storageWarning() {
+    status.textContent = 'O navegador bloqueou o armazenamento. As novas marcações valem só enquanto esta página estiver aberta.';
+  }
+
+  function checked(key) {
+    if (memory.has(key)) return memory.get(key);
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      storageWarning();
+      return false;
+    }
+  }
+
+  function save(key, done) {
+    try {
+      if (done) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+      memory.delete(key);
+    } catch {
+      memory.set(key, done);
+      storageWarning();
+    }
+  }
+
+  function renderTasks(container, tasks, period) {
+    container.replaceChildren();
+    for (const [id, title] of tasks) {
+      const key = prefix + period + ':' + id;
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = checked(key);
+      box.addEventListener('change', () => {
+        save(key, box.checked);
+        updateProgress();
+      });
+      const text = document.createElement('span');
+      text.textContent = title;
+      label.append(box, text);
+      container.append(label);
+    }
+  }
+
+  function updateProgress() {
+    for (const button of days.children) {
+      const date = button.dataset.date;
+      const count = daily.filter(([id]) => checked(prefix + 'dia:' + date + ':' + id)).length;
+      button.querySelector('small').textContent = count + '/' + daily.length;
+      button.classList.toggle('complete', count === daily.length);
+      if (date === iso(selected)) get('routineProgress').textContent = count + ' de ' + daily.length;
+    }
+  }
+
+  function render() {
+    const year = selected.getUTCFullYear();
+    const month = selected.getUTCMonth();
+    const first = new Date(Date.UTC(year, month, 1));
+    const last = new Date(Date.UTC(year, month + 1, 0));
+    const monday = shift(selected, -weekday(selected));
+    get('routineMonth').textContent = capitalize(monthLabel.format(selected));
+    weekPicker.replaceChildren();
+    // A primeira semana começa no dia 1. As seguintes começam na segunda-feira.
+    let number = 1;
+    for (let start = shift(first, -weekday(first)); start <= last; start = shift(start, 7)) {
+      const from = start < first ? first : start;
+      const end = shift(start, 6);
+      const to = end > last ? last : end;
+      const title = 'Semana ' + number + ' · ' + shortDate.format(from) + ' a ' + shortDate.format(to);
+      weekPicker.add(new Option(title, iso(from), false, selected >= from && selected <= to));
+      number++;
+    }
+
+    days.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+      const date = shift(monday, i);
+      if (date.getUTCMonth() !== month) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.date = iso(date);
+      button.style.gridColumn = i + 1;
+      button.setAttribute('aria-pressed', String(iso(date) === iso(selected)));
+      button.innerHTML = '<span>' + ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i] +
+        '</span><b>' + date.getUTCDate() + '</b><small></small>';
+      button.addEventListener('click', () => {
+        selected = date;
+        render();
+        days.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      });
+      days.append(button);
+    }
+    get('routineDate').textContent = capitalize(dayLabel.format(selected));
+    renderTasks(get('dailyTasks'), daily, 'dia:' + iso(selected));
+    renderTasks(get('weeklyTasks'), weekly, 'semana:' + iso(monday));
+    updateProgress();
+  }
+
+  function changeMonth(delta) {
+    selected = new Date(Date.UTC(selected.getUTCFullYear(), selected.getUTCMonth() + delta, 1));
+    render();
+  }
+
+  get('previousMonth').onclick = () => changeMonth(-1);
+  get('nextMonth').onclick = () => changeMonth(1);
+  get('routineToday').onclick = () => {
+    selected = today();
+    render();
+  };
+  weekPicker.onchange = () => {
+    selected = new Date(weekPicker.value + 'T00:00:00Z');
+    render();
+  };
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith(prefix)) render();
+  });
+  render();
+})();

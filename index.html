@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=lmroxo2">
+  <link rel="stylesheet" href="styles.css?v=rotina21">
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +28,7 @@
     <section data-page="inicio" class="home">
       <div class="home-hero">
         <div class="home-intro">
-          <span class="eyebrow">Alessandra · Gestão comercial</span>
+          <span class="eyebrow">Alessandra Oliveira - Head de Marketplace</span>
           <h1>Portal de<br><em>marketplaces</em></h1>
         </div>
         <div class="month-overview">
@@ -200,7 +200,7 @@
 
 
   <div class="team-overlay" id="teamOverlay" hidden></div>
-  <aside class="team-drawer" id="teamDrawer" aria-hidden="true" aria-labelledby="teamDrawerTitle">
+  <aside inert class="team-drawer" id="teamDrawer" aria-hidden="true" aria-labelledby="teamDrawerTitle">
     <div class="team-drawer-head">
       <div>
         <span class="eyebrow">ORGANIZAÇÃO</span>
@@ -208,27 +208,40 @@
       </div>
       <button class="team-close" id="teamClose" type="button" aria-label="Fechar rotinas">×</button>
     </div>
-    <p class="team-drawer-intro">Responsabilidades recorrentes da operação, organizadas por pessoa.</p>
+    <p class="team-drawer-intro">Selecione uma pessoa para acompanhar as atividades.</p>
 
     <div class="team-accordions">
-      <details class="team-accordion">
+      <details class="team-accordion" id="jessicaRoutine">
         <summary>
           <span class="drawer-avatar jessica-avatar">JS</span>
-          <span class="drawer-person"><strong>Jéssica</strong><small>Assistente</small></span>
+          <span class="drawer-person"><strong>Jéssica</strong><small>Assistente · Rotina diária e semanal</small></span>
           <span class="drawer-chevron">⌄</span>
         </summary>
-        <ul class="drawer-routine-list">
-          <li>Preencher CPA</li>
-          <li>Conferir preços De/Por</li>
-          <li>Conferir anúncios inativos por falta de estoque</li>
-          <li>Conferir a reputação da conta</li>
-        </ul>
+        <section class="routine" aria-label="Checklist da Jéssica">
+          <div class="routine-period">
+            <button type="button" id="previousMonth" aria-label="Mês anterior">‹</button>
+            <strong id="routineMonth"></strong>
+            <button type="button" id="nextMonth" aria-label="Próximo mês">›</button>
+            <button type="button" id="routineToday">Hoje</button>
+          </div>
+          <select id="routineWeek" aria-label="Semana do mês"></select>
+          <div id="routineDays" aria-label="Dias da semana" role="group"></div>
+          <div class="routine-heading">
+            <h3>Rotina diária</h3>
+            <span id="routineProgress" aria-live="polite"></span>
+          </div>
+          <p id="routineDate"></p>
+          <div id="dailyTasks"></div>
+          <div class="routine-heading"><h3>Revisão semanal</h3></div>
+          <div id="weeklyTasks"></div>
+          <p id="saveStatus" role="status">Marcações salvas apenas neste navegador.</p>
+        </section>
       </details>
 
       <details class="team-accordion">
         <summary>
           <span class="drawer-avatar alessandra-avatar">AO</span>
-          <span class="drawer-person"><strong>Alessandra</strong><small>Gestão</small></span>
+          <span class="drawer-person"><strong>Alessandra Oliveira</strong><small>Head de Marketplace</small></span>
           <span class="drawer-chevron">⌄</span>
         </summary>
         <div class="drawer-empty"><strong>Rotinas a definir</strong><p>Este espaço receberá as atividades recorrentes da gestão.</p></div>
@@ -241,7 +254,8 @@
     <div id="dialogContent"></div>
   </dialog>
 
-  <script src="script.js?v=lmroxo2"></script>
+  <script src="rotinas.js?v=rotina21"></script>
+  <script src="script.js?v=rotina21"></script>
 
 </body>
 </html>
