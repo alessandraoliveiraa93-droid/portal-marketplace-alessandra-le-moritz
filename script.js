@@ -174,10 +174,10 @@ const dialogContent = document.querySelector('#dialogContent');
 grid.innerHTML = channels.map(channel => `
   <button class="channel-card" type="button" data-channel="${channel.id}">
     <img class="channel-logo" src="${channel.logo}" alt="">
-    ${channel.name}<span aria-hidden="true">↗</span>
+    ${channel.name}<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </button>`).join('') + `
-  <button type="button" class="channel-card" id="teamAccessButton">Rotinas do time<span aria-hidden="true">↗</span></button>
-  <button type="button" class="channel-card" id="agendaAccessButton">Campanhas<span aria-hidden="true">↗</span></button>`;
+  <button type="button" class="channel-card" id="teamAccessButton">Rotinas do time<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  <button type="button" class="channel-card" id="agendaAccessButton">Campanhas<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>`;
 
 function openAgenda() {
   dialogContent.innerHTML = `

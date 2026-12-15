@@ -65,7 +65,10 @@ main { padding: 36px var(--gutter) 52px; }
 .channel-card { display: flex; align-items: center; gap: 14px; padding: 20px; background: white; border: 0; font-weight: 700; text-align: left; }
 .channel-card:hover { background: var(--cream); }
 .channel-card:focus-visible { outline-offset: -4px; }
-.channel-card span { margin-left: auto; color: var(--purple); }
+.channel-card .access-arrow, .link-top .access-arrow {
+  margin-left: auto; width: 19px; height: 19px; color: var(--purple);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
 .channel-logo { width: 25px; height: 25px; object-fit: contain; }
 footer { padding: 20px var(--gutter); border-top: 1px solid var(--line); }
 dialog { width: min(860px, 94vw); max-height: 90vh; padding: 0; color: var(--ink); border: 0; border-radius: 12px; }
