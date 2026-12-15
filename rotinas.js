@@ -5,7 +5,14 @@
     ['estoque', 'Conferir anúncios inativos por falta de estoque'],
     ['reputacao', 'Conferir a reputação da conta']
   ];
-  const weekly = [['revisao', 'Conferir as pendências da semana']];
+  const weekly = {
+    0: [['anterior', 'Conferir pendências da semana anterior']],
+    4: [
+      ['ofertas', 'Revisar ofertas para o fim de semana'],
+      ['relampago', 'Criar oferta relâmpago para o fim de semana'],
+      ['revisao', 'Revisar pendências da semana atual']
+    ]
+  };
   const prefix = 'le-moritz:jessica:';
   const get = id => document.getElementById(id);
   const weekPicker = get('routineWeek');
@@ -75,9 +82,17 @@
     for (const button of days.children) {
       const date = button.dataset.date;
       const count = daily.filter(([id]) => checked(prefix + 'dia:' + date + ':' + id)).length;
-      button.querySelector('small').textContent = count + '/' + daily.length;
-      button.classList.toggle('complete', count === daily.length);
-      if (date === iso(selected)) get('routineProgress').textContent = count + ' de ' + daily.length;
+      const day = new Date(date + 'T00:00:00Z');
+      const index = weekday(day);
+      const tasks = weekly[index] || [];
+      const weekKey = prefix + 'semana:' + iso(shift(day, -index)) + ':';
+      const done = tasks.filter(([id]) => checked(weekKey + id)).length;
+      button.querySelector('small').textContent = (count + done) + '/' + (daily.length + tasks.length);
+      button.classList.toggle('complete', count === daily.length && done === tasks.length);
+      if (date === iso(selected)) {
+        get('routineProgress').textContent = count + ' de ' + daily.length;
+        get('weeklyProgress').textContent = done + ' de ' + tasks.length;
+      }
     }
   }
 
@@ -120,7 +135,11 @@
     }
     get('routineDate').textContent = capitalize(dayLabel.format(selected));
     renderTasks(get('dailyTasks'), daily, 'dia:' + iso(selected));
-    renderTasks(get('weeklyTasks'), weekly, 'semana:' + iso(monday));
+    const index = weekday(selected);
+    const tasks = weekly[index] || [];
+    get('weeklyHeading').style.display = tasks.length ? 'flex' : 'none';
+    get('weeklyTitle').textContent = index === 0 ? 'Toda segunda-feira' : 'Toda sexta-feira';
+    renderTasks(get('weeklyTasks'), tasks, 'semana:' + iso(monday));
     updateProgress();
   }
 
