@@ -4,10 +4,10 @@ const remainingDays = daysInMonth - daysReported;
 
 // Faturamento teórico das abas de marketplaces, em reais, até 14/12/2026.
 const channelResults = [
-  { id: 'ml', name: 'Mercado Livre', goal: 1510000, actual: 488622.43, daily: 49765.20 },
-  { id: 'shopee', name: 'Shopee', goal: 400000, actual: 107538.30, daily: 10695.00 },
-  { id: 'amazon', name: 'Amazon', goal: 90000, actual: 19610.18, daily: 908.98 },
-  { id: 'tiktok', name: 'TikTok Shop', goal: 400000, actual: 257011.42, daily: 28315.36 }
+  { id: 'ml', margin: 28.42, name: 'Mercado Livre', goal: 1510000, actual: 488622.43, daily: 49765.20 },
+  { id: 'shopee', margin: 37.10, name: 'Shopee', goal: 400000, actual: 107538.30, daily: 10695.00 },
+  { id: 'amazon', margin: 25.97, name: 'Amazon', goal: 90000, actual: 19610.18, daily: 908.98 },
+  { id: 'tiktok', margin: 25.68, name: 'TikTok Shop', goal: 400000, actual: 257011.42, daily: 28315.36 }
 ];
 
 function calculateRevenue(result) {
@@ -75,7 +75,7 @@ function renderRevenueDashboard() {
     return `
       <article class="revenue-row">
         <div class="revenue-row-head">
-          <span class="revenue-channel-name">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small></span>
+          <span class="revenue-channel-name">${channel.name}<small class="data-note" style="display:block">14/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
           <span class="revenue-attainment">${percentage(channel.attainment)}</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
@@ -195,6 +195,7 @@ function openAgenda() {
         <div><strong>Calendário pronto para receber suas campanhas</strong><p>As datas serão incluídas conforme o planejamento comercial.</p></div>
       </div>
     </div>`;
+  setupABC(id);
   dialog.showModal();
 }
 
@@ -218,8 +219,19 @@ function openChannel(id) {
       <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong></div>
       <div class="channel-kpi attainment"><span>Atingimento</span><strong>${percentage(performance.attainment)}</strong></div>
       <div class="channel-kpi projection"><span>Projeção</span><strong>${currency.format(performance.projection)}</strong></div>
+      <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 14/12</span><strong>${percentage(performance.margin)}</strong></div>
     </div>
-
+    <details class="abc">
+      <summary>Curva ABC por SKU <small id="abcStatus">Aguardando base</small></summary>
+      <p>Participação no faturamento do canal em dezembro de 2026. Cada SKU entra na faixa que ajuda a completar.</p>
+      <div id="abcGroups"></div>
+      <details class="abc-input"><summary>Colar dados de ${channel.name}</summary>
+        <p>Copie da planilha duas colunas sem cabeçalho, SKU e faturamento total em reais. Use apenas vendas válidas de dezembro deste canal. Os dados ficam neste navegador.</p>
+        <textarea rows="4" aria-label="SKU e faturamento" placeholder="SKU001&#9;1.250,00"></textarea>
+        <button type="button">Calcular curva</button>
+        <p role="status"></p>
+      </details>
+    </details>
     <section class="channel-functions-section">
       <h3>Principais funções do canal</h3>
       <ul class="routine-list">${routine.map(item => `<li>${item}</li>`).join('')}</ul>
@@ -336,3 +348,66 @@ function showPage() {
 
 window.addEventListener('hashchange', showPage);
 showPage();
+
+function classifyABC(raw) {
+  const sums = new Map();
+  raw.trim().split(/\r?\n/).forEach((line,i)=>{
+    const [sku,amount,...extra] = line.split(/\t|;/).map(x=>x.trim());
+    const value = (amount||'').replace(/^R\$\s*/,'');
+    if (!sku || extra.length || !/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$|^\d+\.\d{1,2}$/.test(value))
+      throw Error('Confira a linha '+(i+1)+'. Use SKU e valor positivo, separados por tabulação ou ponto e vírgula.');
+    const cents = Math.round(100*Number(/\.\d{1,2}$/.test(value)?value:value.replace(/\./g,'').replace(',','.')));
+    if (!Number.isSafeInteger(cents)) throw Error('Valor inválido na linha '+(i+1));
+    if (cents) sums.set(sku,(sums.get(sku)||0)+cents);
+  });
+  const total = [...sums.values()].reduce((a,b)=>a+b,0);
+  if (!total) throw Error('Informe pelo menos uma venda acima de zero.');
+  let sum=0;
+  return [...sums].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([sku,n])=>{
+    const group = sum*100 < total*80 ? 0 : sum*100 < total*95 ? 1 : 2;
+    sum+=n;
+    return {sku,group,amount:n/100,share:n*100/total};
+  });
+}
+
+function setupABC(id){
+  const key='lm:abc:2026-12:'+id;
+  const find=s=>dialogContent.querySelector(s);
+  const note=find('.abc [role=status]');
+  function draw(rows){
+    const box=find('#abcGroups');
+    box.replaceChildren();
+    find('#abcStatus').textContent=rows.length ? rows.length+' SKUs · base local' : 'Aguardando base';
+    ['A · Até 80%','B · De 80% a 95%','C · Acima de 95%'].forEach((title,i)=>{
+      const list=rows.filter(x=>x.group===i);
+      const section=document.createElement('details');
+      const head=document.createElement('summary');
+      head.textContent=title;
+      const info=document.createElement('small');
+      info.textContent=rows.length ? list.length+' SKUs · '+percentage(list.reduce((s,x)=>s+x.share,0)) : '—';
+      head.append(info);
+      section.append(head);
+      if(!list.length) section.append(rows.length?'Nenhum SKU nesta faixa.':'Aguardando vendas por SKU.');
+      for(const item of list){
+        const line=document.createElement('div');
+        for(const value of [item.sku,currency.format(item.amount),percentage(item.share)]){
+          const span=document.createElement('span');
+          span.textContent=value;
+          line.append(span);
+        }
+        section.append(line);
+      }
+      box.append(section);
+    });
+  }
+  draw([]);
+  try {const saved=localStorage.getItem(key);if(saved)draw(classifyABC(saved));}
+  catch {note.textContent='Não foi possível carregar a base local.';}
+  find('.abc button').onclick=()=>{
+    const raw=find('.abc textarea').value;
+    try {draw(classifyABC(raw));}
+    catch(e){note.textContent=e.message;return;}
+    try {localStorage.setItem(key,raw);note.textContent='Curva salva neste navegador.';}
+    catch {note.textContent='Curva calculada apenas para esta sessão.';}
+  };
+}
