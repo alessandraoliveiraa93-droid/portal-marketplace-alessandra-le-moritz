@@ -283,3 +283,49 @@ function renderPurchaseFlows() {
 }
 
 renderPurchaseFlows();
+
+const archive = document.getElementById('retentionArchive');
+archive.addEventListener('toggle', () => {
+  if (!archive.open) {
+    archive.querySelectorAll('details[open]').forEach(report => {
+      report.open = false;
+    });
+  }
+});
+
+const { actual, goal, attainment } = revenueDashboard.total;
+document.getElementById('homeRevenue').innerHTML = `
+  <p>Faturamento acumulado</p>
+  <strong>${currency.format(actual)}</strong>
+  <progress value="${actual}" max="${goal}" aria-label="Progresso da meta mensal"></progress>
+  <div><b>${percentage(attainment)}</b><span>Meta de ${currency.format(goal)}</span></div>
+`;
+
+const pages = Array.from(document.querySelectorAll('main > [data-page]'));
+const menuLinks = document.querySelectorAll('#mainNav a');
+
+function showPage() {
+  const hash = location.hash.slice(1);
+  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais' };
+  const requested = aliases[hash] || hash;
+  const page = pages.find(item => item.dataset.page === requested) || pages[0];
+  const home = page.dataset.page === 'inicio';
+  if (dialog.open) dialog.close();
+  closeTeamDrawer();
+  archive.open = false;
+  for (const item of pages) item.hidden = item !== page;
+  document.querySelector('.back-home').hidden = home;
+  for (const link of menuLinks) {
+    if (link.hash === '#' + page.dataset.page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const heading = page.querySelector('h1');
+  document.title = (home ? 'Portal de marketplaces' : heading.textContent) + ' | Le Moritz';
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+  if (hash === 'agenda') openAgenda();
+}
+
+window.addEventListener('hashchange', showPage);
+showPage();

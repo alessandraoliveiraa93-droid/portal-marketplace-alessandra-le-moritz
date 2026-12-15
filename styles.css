@@ -33,7 +33,7 @@ nav { gap: 30px; font-size: 14px; font-weight: 700; }
 nav a:hover, summary:hover, .channel-card:hover { color: var(--wine); }
 .menu-button { display: none; border: 0; background: none; font-size: 21px; }
 main { padding: 36px var(--gutter) 52px; }
-.section + .section { margin-top: 28px; }
+
 .eyebrow, .flow-head { font-size: 11px; letter-spacing: .11em; font-weight: 800; text-transform: uppercase; color: var(--wine); }
 .section-heading { align-items: flex-end; margin-bottom: 22px; }
 .section-heading h1 { margin-top: 5px; }
@@ -186,4 +186,66 @@ dialog::backdrop { background: #221a20a6; }
   .retention summary { gap: 6px; }
   .ret-title { font-size: 19px; }
   .team-drawer { padding: 20px; }
+}
+
+/* Home e navegação */
+[hidden] { display: none !important; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+main h1:focus { outline: none; }
+nav a[aria-current="page"] { color: var(--wine); box-shadow: 0 2px var(--wine); }
+nav a { padding: 6px 0; }
+.back-home { display: inline-block; margin-bottom: 24px; font-size: 14px; font-weight: 700; color: var(--wine); }
+.back-home:hover, footer a:hover { text-decoration: underline; }
+.reports h1 { margin-bottom: 24px; }
+.home-hero {
+  background: radial-gradient(ellipse at 28% 130%, #955364 0%, transparent 56%),
+              linear-gradient(115deg, #542636, #381c29);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
+  padding: clamp(36px, 5vw, 72px);
+  align-items: center;
+  color: white;
+  border-radius: 14px;
+}
+.home-intro .eyebrow { color: #f0cfd4; letter-spacing: .22em; }
+.home-intro h1 { font: 400 clamp(46px, 5.55vw, 82px)/1.01 'DM Serif Text', Georgia, serif; letter-spacing: -.042em; margin-top: 16px; }
+.home-intro em { color: #f4d8d8; }
+.month-overview { border-left: 1px solid #ffffff40; padding-left: clamp(26px, 4vw, 62px); }
+.month-heading, #homeRevenue div, .month-overview a, .link-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.month-heading h2 { font-size: 17px; letter-spacing: -.01em; }
+.month-heading span, #homeRevenue p, #homeRevenue span { color: #eedde1; font-size: 13px; }
+#homeRevenue p { margin-top: 26px; }
+#homeRevenue strong { font-size: clamp(28px, 3vw, 44px); font-weight: 600; letter-spacing: -.045em; }
+#homeRevenue progress { appearance: none; display: block; width: 100%; height: 6px; background: #795461; border: 0; border-radius: 3px; overflow: hidden; margin: 12px 0 9px; }
+#homeRevenue progress::-webkit-progress-bar { background: #795461; }
+#homeRevenue progress::-webkit-progress-value { background: #f3c3c9; }
+#homeRevenue progress::-moz-progress-bar { background: #f3c3c9; }
+.month-overview a { margin-top: 24px; padding-top: 14px; border-top: 1px solid #ffffff40; font-weight: 700; font-size: 14px; }
+.month-overview a:hover { color: #f3c3c9; }
+.home-heading { margin: 36px 0 18px; }
+.home-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.home-links a { border: 1px solid var(--line); background: white; padding: clamp(20px, 2.3vw, 34px); border-radius: 12px; transition: border-color .2s, background .2s; }
+.home-links a:hover { border-color: var(--wine); background: #fffafb; }
+.link-top { color: var(--wine); font-size: 21px; margin-bottom: 26px; }
+.link-top svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.home-links h3 { font-size: 21px; }
+.home-links p { font-size: 14px; color: var(--muted); margin-top: 9px; }
+@media (max-width: 840px) {
+  .home-hero { grid-template-columns: 1fr; gap: 26px; padding: 28px; }
+  .home-intro h1 { font-size: clamp(36px, 9vw, 58px); margin-top: 10px; }
+  .month-overview { border-left: none; border-top: 1px solid #ffffff40; padding: 20px 0 0; }
+  #homeRevenue p, .month-overview a { margin-top: 14px; }
+  .home-links { grid-template-columns: 1fr; gap: 12px; }
+  .home-links a { position: relative; padding: 20px 38px 20px 62px; }
+  .link-top { position: absolute; top: 18px; left: 18px; right: 16px; }
+  .home-links h3 { font-size: 18px; }
+  .home-links p { margin-top: 4px; }
+  .home-heading { margin: 24px 0 14px; }
+}
+@media (max-width: 390px) {
+  .home-hero { padding: 20px; }
+  #mainNav { font-size: 13px; gap: 7px; }
+  #homeRevenue div { flex-wrap: wrap; }
 }
