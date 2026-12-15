@@ -271,7 +271,7 @@ function renderPurchaseFlows() {
       <article class="flow">
         <div class="origin"><strong>${source.textContent}</strong><span>${formatCount.format(total)} segundas compras</span></div>
         <svg viewBox="0 0 240 140" preserveAspectRatio="none" aria-hidden="true">
-          ${flowBand(40, 35 - height / 2, height, 'var(--wine)')}
+          ${flowBand(40, 35 - height / 2, height, 'var(--purple)')}
           ${flowBand(40 + height, 105 - (60 - height) / 2, 60 - height, 'var(--teal)')}
         </svg>
         <div class="destinations">
