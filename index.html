@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=ret16">
 </head>
 <body>
   <header class="topbar">
@@ -78,6 +78,73 @@
         <p>Abra somente o conteúdo que precisa consultar. As informações ficam organizadas em blocos independentes.</p>
       </div>
       <div class="channel-grid" id="channelGrid"></div>
+      <details class="retention" id="retencao">
+        <summary>
+          <span class="ret-title">Análise de retenção</span>
+          <span class="ret-schedule">Reunião toda quarta-feira</span>
+        </summary>
+        <div class="ret-project">
+          <span class="eyebrow">Projeto em validação com Delso</span>
+          <p>Dos clientes que chegam pelo Mercado Livre, TikTok Shop ou e-commerce, quantos voltam a comprar da Le Moritz? Queremos medir quantos voltam ao mesmo canal e quantos escolhem outro na segunda compra.</p>
+          <details id="retencao-2026-12-16">
+            <summary>Semanal · Análise apresentada em 16/12/2026</summary>
+            <div class="ret-report">
+              <p class="ret-source">Clientes &amp; Retenção · Dados até 14/12/2026 · Clientes adquiridos nos últimos 12 meses</p>
+              <h3>Mercado Livre · Recompra até a 13ª semana</h3>
+              <p>Entre os clientes que fizeram a primeira compra no Mercado Livre na semana de 31/08, <strong>8,1% voltaram a comprar</strong> até a 13ª semana (S13). O resultado ficou <strong>2,2 pontos percentuais abaixo</strong> da mediana das seis coortes de referência.</p>
+              <div class="ret-bars">
+                <div>Semana de 31/08 <meter min="0" max="15" value="8.1" aria-label="Recompra da coorte de 31/08"></meter><b>8,1%</b></div>
+                <div>Mediana das seis <meter min="0" max="15" value="10.3" aria-label="Mediana de referência"></meter><b>10,3%</b></div>
+              </div>
+              <p>Na base de 32.590 clientes do Mercado Livre, a recompra acumulada das coortes que já completaram 13 semanas foi de <strong>10,4%</strong>. A receita média por cliente até S13 foi de <strong>R$ 204</strong>. Com o filtro de canal ativo, o painel considera apenas compras avulsas.</p>
+              <p class="ret-source">O recorte geral inclui assinaturas. São 190.676 clientes, 12,0% de recompra e R$ 269 por cliente até S13. A coorte de 14/09 atingiu 11,3%, ante mediana de 12,0% (−0,7 p.p.).</p>
+              <h3>Comparativo mensal por canal de entrada</h3>
+              <p>O filtro mensal agrupa clientes pelo mês da primeira compra avulsa. M3 mede o retorno até o terceiro mês. O LTV indica a receita média por cliente nesse período.</p>
+              <div class="ret-table" tabindex="0" role="region" aria-label="Comparativo mensal por canal">
+                <table>
+                  <thead><tr><th>Primeira compra</th><th>Clientes</th><th>Recompra M3</th><th>LTV M3</th><th>Agosto/26</th><th>Mediana das 6</th></tr></thead>
+                  <tbody>
+                    <tr><th>Mercado Livre</th><td>33.295</td><td>9,5%</td><td>R$ 205</td><td>9,2%</td><td>10,3%</td></tr>
+                    <tr><th>TikTok Shop</th><td>10.563</td><td>5,7%</td><td>R$ 123</td><td>5,0%</td><td>6,2%</td></tr>
+                    <tr><th>E-commerce</th><td>152.593</td><td>11,6%</td><td>R$ 289</td><td>11,0%</td><td>12,7%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>O e-commerce teve a maior recompra em M3. A diferença foi de 2,1 pontos percentuais sobre o Mercado Livre e 5,9 sobre o TikTok Shop. Para comparar os três na reunião semanal, ainda faltam os recortes S13 de TikTok Shop e e-commerce.</p>
+              <h3>Como o painel atribui a segunda compra</h3>
+              <p>As colunas mostram onde o cliente comprou pela primeira vez. As linhas mostram a classificação da segunda compra no painel, que combina canais de venda com origens de marketing.</p>
+              <div class="ret-table" tabindex="0" role="region" aria-label="Atribuição da segunda compra por canal de entrada">
+                <table>
+                  <thead><tr><th>Atribuição</th><th>Mercado Livre</th><th>TikTok Shop</th><th>E-commerce</th></tr></thead>
+                  <tbody>
+                    <tr><th>Marketplace (ML)</th><td>3.596</td><td>586</td><td>1.883</td></tr>
+                    <tr><th>Pago (retargeting)</th><td>1.146</td><td>37</td><td>20.139</td></tr>
+                    <tr><th>WhatsApp</th><td>181</td><td>7</td><td>4.436</td></tr>
+                    <tr><th>Orgânico / direto</th><td>119</td><td>5</td><td>2.805</td></tr>
+                    <tr><th>Fluxo de e-mail</th><td>79</td><td>3</td><td>1.865</td></tr>
+                    <tr><th>Sem UTM reconhecida</th><td>60</td><td>2</td><td>1.265</td></tr>
+                    <tr><th>Campanha CRM</th><td>3</td><td>—</td><td>47</td></tr>
+                  </tbody>
+                  <tfoot><tr><th>Total exibido</th><td>5.184</td><td>640</td><td>32.440</td></tr></tfoot>
+                </table>
+              </div>
+              <p class="ret-source">O traço indica uma categoria ausente no gráfico. A janela desse gráfico ainda precisa de confirmação para relacionar os totais a M3 ou S13.</p>
+              <p class="ret-note"><strong>Ponto para a reunião</strong><br>Das 640 segundas compras de clientes que entraram pelo TikTok Shop, 586 (92%) aparecem como “Marketplace (ML)”. Para saber quantas migraram para o Mercado Livre, precisamos identificar onde o segundo pedido foi concluído.</p>
+              <h3>O que validar com Delso</h3>
+              <ol>
+                <li>“Marketplace (ML)” inclui pedidos do TikTok Shop ou reúne apenas Mercado Livre?</li>
+                <li>As compras atribuídas a retargeting, WhatsApp, e-mail e orgânico foram todas concluídas no e-commerce?</li>
+                <li>O gráfico conta a segunda compra só até a 13ª semana ou em todo o histórico do cliente?</li>
+                <li>Podemos cruzar a loja do primeiro pedido com a do segundo, independentemente da UTM, que identifica a origem da campanha?</li>
+                <li>Qual percentual dos pedidos de cada marketplace tem CPF identificável? Isso determina quantos clientes conseguimos reconhecer quando trocam de canal.</li>
+              </ol>
+              <h3>Rotina das quartas-feiras</h3>
+              <p>Usar o filtro semanal e a opção “Só avulso” nos três canais. Comparar a coorte que completou 13 semanas com a anterior e com a mediana das seis, registrar a variação e definir uma ação para a próxima reunião.</p>
+              <p>Após a validação, cruzar o canal da primeira compra com o da segunda e separar quem voltou ao mesmo canal, quem mudou e quem ficou sem identificação.</p>
+            </div>
+          </details>
+        </div>
+      </details>
     </section>
 
   </main>
@@ -131,5 +198,17 @@
   </dialog>
 
   <script src="script.js?v=20261215"></script>
+  <script>
+    function openRetentionReport() {
+      const section = document.getElementById('retencao');
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !section.contains(target) || target.tagName !== 'DETAILS') return;
+      section.open = true;
+      target.open = true;
+      target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openRetentionReport);
+    openRetentionReport();
+  </script>
 </body>
 </html>
