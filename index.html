@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ret16">
+  <link rel="stylesheet" href="styles.css?v=ret16b">
 </head>
 <body>
   <header class="topbar">
@@ -80,15 +80,19 @@
       <div class="channel-grid" id="channelGrid"></div>
       <details class="retention" id="retencao">
         <summary>
-          <span class="ret-title">Análise de retenção</span>
-          <span class="ret-schedule">Reunião toda quarta-feira</span>
+          <span id="retencao-2026-12-16" class="ret-title">Análise de retenção</span>
+          <span class="ret-schedule">Apresentações semanais</span>
         </summary>
         <div class="ret-project">
-          <span class="eyebrow">Projeto em validação com Delso</span>
-          <p>Dos clientes que chegam pelo Mercado Livre, TikTok Shop ou e-commerce, quantos voltam a comprar da Le Moritz? Queremos medir quantos voltam ao mesmo canal e quantos escolhem outro na segunda compra.</p>
-          <details id="retencao-2026-12-16">
-            <summary>Semanal · Análise apresentada em 16/12/2026</summary>
+          <details name="apresentacoes-retencao">
+            <summary>
+              <span class="ret-date"><time datetime="2026-12-16">Quarta-feira, 16/12/2026</time>
+                <small>Semana de 14 a 20 de dezembro</small>
+              </span>
+            </summary>
             <div class="ret-report">
+              <span class="eyebrow">Projeto em validação com Delso</span>
+              <p>Dos clientes que chegam pelo Mercado Livre, TikTok Shop ou e-commerce, quantos voltam a comprar da Le Moritz? Queremos medir quantos voltam ao mesmo canal e quantos escolhem outro na segunda compra.</p>
               <p class="ret-source">Clientes &amp; Retenção · Dados até 14/12/2026 · Clientes adquiridos nos últimos 12 meses</p>
               <h3>Mercado Livre · Recompra até a 13ª semana</h3>
               <p>Entre os clientes que fizeram a primeira compra no Mercado Livre na semana de 31/08, <strong>8,1% voltaram a comprar</strong> até a 13ª semana (S13). O resultado ficou <strong>2,2 pontos percentuais abaixo</strong> da mediana das seis coortes de referência.</p>
@@ -199,16 +203,14 @@
 
   <script src="script.js?v=20261215"></script>
   <script>
-    function openRetentionReport() {
-      const section = document.getElementById('retencao');
-      const target = document.getElementById(location.hash.slice(1));
-      if (!target || !section.contains(target) || target.tagName !== 'DETAILS') return;
-      section.open = true;
-      target.open = true;
-      target.scrollIntoView();
-    }
-    window.addEventListener('hashchange', openRetentionReport);
-    openRetentionReport();
+    const retention = document.getElementById('retencao');
+    retention.addEventListener('toggle', () => {
+      if (!retention.open) {
+        retention.querySelectorAll('details[open]').forEach(report => {
+          report.open = false;
+        });
+      }
+    });
   </script>
 </body>
 </html>

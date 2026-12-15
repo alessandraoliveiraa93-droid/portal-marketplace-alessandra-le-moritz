@@ -237,6 +237,12 @@ dialog::backdrop { background: rgba(39,31,28,.48); backdrop-filter: blur(5px); }
 .retention summary::after { content: "+"; margin-left: auto; font-size: 26px; line-height: 1; }
 .retention[open] > summary::after, .retention details[open] > summary::after { content: "−"; }
 .ret-title { color: var(--ink); font-size: clamp(21px, 3vw, 28px); letter-spacing: -.04em; }
+.ret-date { display: grid; gap: 5px; }
+.ret-date small { color: var(--muted); font-size: 14px; font-weight: 500; }
+.ret-project details + details { margin-top: 12px; }
+.retention summary:hover .ret-date time { text-decoration: underline; }
+.retention summary:focus-visible { outline: 2px solid var(--rose-dark); outline-offset: -4px; border-radius: 20px; }
+.ret-title { scroll-margin-top: 120px; }
 .ret-schedule { font-size: 14px; font-weight: 600; }
 .ret-project, .ret-report { padding: 0 clamp(14px, 3vw, 32px) 24px; }
 .retention p, .retention li { line-height: 1.65; max-width: 86ch; }
