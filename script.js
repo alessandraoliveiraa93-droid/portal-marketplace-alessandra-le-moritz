@@ -1,13 +1,13 @@
-const daysReported = 15;
+const daysReported = 16;
 const daysInMonth = 31;
 const remainingDays = daysInMonth - daysReported;
 
-// Faturamento teórico das abas de marketplaces, em reais, até 15/12/2026.
+// Faturamento teórico das abas de marketplaces, em reais, até 16/12/2026.
 const channelResults = [
-  { id: 'ml', margin: 28.84, name: 'Mercado Livre', goal: 1510000, actual: 538278.75, daily: 49656.32 },
-  { id: 'shopee', margin: 37.19, name: 'Shopee', goal: 400000, actual: 117512.30, daily: 9974.00 },
-  { id: 'amazon', margin: 25.22, name: 'Amazon', goal: 90000, actual: 19832.18, daily: 222.00 },
-  { id: 'tiktok', margin: 26.44, name: 'TikTok Shop', goal: 400000, actual: 282183.84, daily: 25172.42 }
+  { id: 'ml', margin: 29.21, name: 'Mercado Livre', goal: 1510000, actual: 586399.37, daily: 48120.62 },
+  { id: 'shopee', margin: 37.30, name: 'Shopee', goal: 400000, actual: 125701.30, daily: 8189.00 },
+  { id: 'amazon', margin: 26.75, name: 'Amazon', goal: 90000, actual: 21463.63, daily: 1631.45 },
+  { id: 'tiktok', margin: 27.04, name: 'TikTok Shop', goal: 400000, actual: 313392.48, daily: 31208.64 }
 ];
 
 function calculateRevenue(result) {
@@ -29,6 +29,7 @@ const totals = channelResults.reduce((sum, channel) => ({
   daily: sum.daily + channel.daily
 }), { actual: 0, goal: 0, daily: 0 });
 
+totals.margin = 29.48;
 const revenueDashboard = {
   total: calculateRevenue(totals),
   channels: channelResults.map(calculateRevenue)
@@ -48,14 +49,14 @@ function renderRevenueDashboard() {
       <div>
         <span class="summary-label">Faturamento realizado</span>
         <strong class="summary-value">${currency.format(total.actual)}</strong>
-        <p class="summary-sub">Em 15/12 · ${currency.format(total.daily)}</p>
+        <p class="summary-sub">Em 16/12 · ${currency.format(total.daily)}</p>
       </div>
       <strong class="total-rate">${percentage(total.attainment)} da meta</strong>
     </article>
     <article class="summary-card">
       <span class="summary-label">Meta total</span>
       <strong class="summary-value">${currency.format(total.goal)}</strong>
-      <p class="summary-sub">Dezembro de 2026 · 31 dias</p>
+      <p class="summary-sub">Dezembro de 2026 · ${remainingDays} dias restantes · Margem líquida: ${percentage(total.margin)}</p>
     </article>
     <article class="summary-card">
       <span class="summary-label">Falta para a meta</span>
@@ -75,7 +76,7 @@ function renderRevenueDashboard() {
     return `
       <article class="revenue-row">
         <div class="revenue-row-head">
-          <span class="revenue-channel-name"><img class="channel-logo goal-logo" src="${channels.find(c=>c.id===channel.id).logo}" alt="">${channel.name}<small class="data-note" style="display:block">15/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
+          <span class="revenue-channel-name"><img class="channel-logo goal-logo" src="${channels.find(c=>c.id===channel.id).logo}" alt="">${channel.name}<small class="data-note" style="display:block">16/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
           <span class="revenue-attainment">${percentage(channel.attainment)}</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
@@ -216,11 +217,11 @@ function openChannel(id) {
 
     <div class="channel-kpis">
       <div class="channel-kpi meta-monthly"><span>Meta mensal</span><strong>${currency.format(performance.goal)}</strong></div>
-      <div class="channel-kpi daily-needed"><span>Meta diária de 16 a 31/12</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
-      <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong></div>
+      <div class="channel-kpi daily-needed"><span>Meta diária de 17 a 31/12</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
+      <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong><small>16/12: ${currency.format(performance.daily)}</small><small style="display:block">Falta: ${currency.format(performance.gap)}</small></div>
       <div class="channel-kpi attainment"><span>Atingimento</span><strong>${percentage(performance.attainment)}</strong></div>
       <div class="channel-kpi projection"><span>Projeção</span><strong>${currency.format(performance.projection)}</strong></div>
-      <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 15/12</span><strong>${percentage(performance.margin)}</strong></div>
+      <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 16/12</span><strong>${percentage(performance.margin)}</strong></div>
     </div>
     <details class="abc">
       <summary>Curva ABC por SKU <small id="abcStatus">Aguardando base</small></summary>
@@ -313,6 +314,7 @@ const { actual, goal, attainment } = revenueDashboard.total;
 document.getElementById('homeRevenue').innerHTML = `
   <p>Faturamento acumulado</p>
   <strong>${currency.format(actual)}</strong>
+  <p>16/12: ${currency.format(totals.daily)} · Margem do mês: ${percentage(totals.margin)}</p>
   <progress value="${actual}" max="${goal}" aria-label="Progresso da meta mensal"></progress>
   <div><b>${percentage(attainment)}</b><span>Meta de ${currency.format(goal)}</span></div>
 `;
