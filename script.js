@@ -7,7 +7,7 @@ const channelResults = [
   { id: 'ml', margin: 29.32, name: 'Mercado Livre', goal: 1510000, actual: 630125.57, daily: 43726.20 },
   { id: 'shopee', margin: 37.25, name: 'Shopee', goal: 400000, actual: 137093.75, daily: 11392.45 },
   { id: 'amazon', margin: 27.93, name: 'Amazon', goal: 90000, actual: 23118.08, daily: 1654.45 },
-  { id: 'tiktok', margin: 26.86, name: 'TikTok Shop', goal: 400000, actual: 336358.88, daily: 22966.40 }
+  { id: 'tiktok', margin: 26.56, name: 'TikTok Shop', goal: 400000, actual: 336358.88, daily: 22966.40 }
 ];
 
 function calculateRevenue(result) {
@@ -29,7 +29,7 @@ const totals = channelResults.reduce((sum, channel) => ({
   daily: sum.daily + channel.daily
 }), { actual: 0, goal: 0, daily: 0 });
 
-totals.margin = 29.52;
+totals.margin = 29.43;
 const revenueDashboard = {
   total: calculateRevenue(totals),
   channels: channelResults.map(calculateRevenue)
