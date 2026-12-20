@@ -278,7 +278,31 @@ nav a { padding: 6px 0; }
 .routine input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--purple); cursor: pointer; }
 .routine input:checked + span { text-decoration: line-through; color: var(--muted); }
 .routine label:hover { background: var(--cream); }
-#saveStatus { margin: 14px 0 0; font-size: 12px; }
+#routineDays .has-comment small::after {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 3px;
+  background: currentColor; vertical-align: middle;
+  clip-path: polygon(0 0,100% 0,100% 75%,45% 75%,12% 100%,12% 75%,0 75%);
+}
+.day-comment { margin-top: 20px; }
+.day-comment label {
+  justify-content: space-between; padding: 0; border: 0; margin-bottom: 9px;
+  color: var(--purple); font-size: 17px; font-weight: 700; letter-spacing: -.035em; cursor: text;
+}
+.day-comment label:hover { background: transparent; }
+#commentDate { font-size: 13px; letter-spacing: normal; color: var(--muted); }
+#dayComment {
+  display: block; width: 100%; min-height: 98px; padding: 10px 12px; resize: vertical;
+  font: inherit; font-size: 14px; color: var(--ink); background: #fcfafe;
+  border: 1px solid #cfc0da; border-radius: 9px;
+}
+#dayComment:focus { background: white; outline: 2px solid var(--purple); outline-offset: 1px; }
+#dayComment::placeholder { color: var(--muted); }
+#commentStatus, #saveStatus { font-size: 12px; color: var(--muted); margin: 0; }
+#commentStatus { margin-top: 7px; font-weight: 700; }
+#commentStatus.saved { color: #215c47; }
+#commentStatus.saved::before { content: "✓ "; }
+#saveStatus.storage-warning { color: #982d1d; }
+@media (max-width: 480px) { #dayComment { font-size: 16px; } }
 @media (max-width: 480px) {
   .team-drawer { padding: 14px; }
   .routine { padding: 0 10px 14px; }

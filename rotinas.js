@@ -18,6 +18,9 @@
   const weekPicker = get('routineWeek');
   const days = get('routineDays');
   const status = get('saveStatus');
+  const comment = get('dayComment');
+  const commentStatus = get('commentStatus');
+  const commentKey = date => prefix + 'dia:' + date + ':comentario';
   const memory = new Map();
   const dateFormat = options => new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', ...options });
   const monthLabel = dateFormat({ month: 'long', year: 'numeric' });
@@ -35,29 +38,58 @@
 
   let selected = today();
   function storageWarning() {
-    status.textContent = 'O navegador bloqueou o armazenamento. As novas marcações valem só enquanto esta página estiver aberta.';
+    status.classList.add('storage-warning');
+    status.textContent = 'Não foi possível salvar no navegador. Copie o comentário antes de sair. As alterações podem se perder ao fechar a página.';
   }
 
-  function checked(key) {
+  function readValue(key) {
     if (memory.has(key)) return memory.get(key);
     try {
-      return localStorage.getItem(key) === '1';
+      return localStorage.getItem(key) || '';
     } catch {
       storageWarning();
-      return false;
+      return '';
     }
   }
 
-  function save(key, done) {
+  const checked = key => readValue(key) === '1';
+
+  function save(key, value) {
     try {
-      if (done) localStorage.setItem(key, '1');
+      if (value) localStorage.setItem(key, value);
       else localStorage.removeItem(key);
       memory.delete(key);
     } catch {
-      memory.set(key, done);
+      memory.set(key, value);
       storageWarning();
     }
   }
+
+  function markComment(button, value) {
+    const hasComment = Boolean(value.trim());
+    button.classList.toggle('has-comment', hasComment);
+    if (hasComment) {
+      button.title = 'Com comentário';
+      button.setAttribute('aria-description', 'Com comentário');
+    } else {
+      button.removeAttribute('title');
+      button.removeAttribute('aria-description');
+    }
+  }
+
+  function showCommentStatus(key) {
+    const message = memory.has(key) ? 'Sem salvar' :
+      comment.value.trim() ? 'Comentário salvo' : 'Salvamento automático';
+    if (commentStatus.textContent !== message) commentStatus.textContent = message;
+    commentStatus.classList.toggle('saved', Boolean(comment.value.trim()) && !memory.has(key));
+  }
+
+  comment.addEventListener('input', () => {
+    const key = commentKey(iso(selected));
+    save(key, comment.value);
+    markComment(days.querySelector('[aria-pressed="true"]'), comment.value);
+    showCommentStatus(key);
+  });
 
   function renderTasks(container, tasks, period) {
     container.replaceChildren();
@@ -68,7 +100,7 @@
       box.type = 'checkbox';
       box.checked = checked(key);
       box.addEventListener('change', () => {
-        save(key, box.checked);
+        save(key, box.checked ? '1' : '');
         updateProgress();
       });
       const text = document.createElement('span');
@@ -131,6 +163,7 @@
         render();
         days.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
       });
+      markComment(button, readValue(commentKey(button.dataset.date)));
       days.append(button);
     }
     get('routineDate').textContent = capitalize(dayLabel.format(selected));
@@ -140,6 +173,11 @@
     get('weeklyHeading').style.display = tasks.length ? 'flex' : 'none';
     get('weeklyTitle').textContent = index === 0 ? 'Toda segunda-feira' : 'Toda sexta-feira';
     renderTasks(get('weeklyTasks'), tasks, 'semana:' + iso(monday));
+    const key = commentKey(iso(selected));
+    get('commentDate').textContent = shortDate.format(selected);
+    const value = readValue(key);
+    if (comment.value !== value) comment.value = value;
+    showCommentStatus(key);
     updateProgress();
   }
 
