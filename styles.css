@@ -227,7 +227,7 @@ nav a { padding: 6px 0; }
 .home-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .home-links a { border: 1px solid var(--line); background: white; padding: clamp(20px, 2.3vw, 34px); border-radius: 12px; transition: border-color .2s, background .2s; }
 .home-links a:hover { border-color: var(--purple); background: #f7f1fb; }
-.link-top { color: var(--purple); font-size: 21px; margin-bottom: 26px; }
+.link-top { color: var(--purple); font-size: 21px; margin-bottom: 16px; }
 .link-top svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .home-links h3 { font-size: 21px; }
 .home-links p { font-size: 14px; color: var(--muted); margin-top: 9px; }
@@ -237,7 +237,7 @@ nav a { padding: 6px 0; }
   .month-overview { border-left: none; border-top: 1px solid #43225a38; padding: 20px 0 0; }
   #homeRevenue p, .month-overview a { margin-top: 14px; }
   .home-links { grid-template-columns: 1fr; gap: 12px; }
-  .home-links a { position: relative; padding: 20px 38px 20px 62px; }
+  .home-links a { position: relative; padding: 20px 40px 20px 82px; }
   .link-top { position: absolute; top: 18px; left: 18px; right: 16px; }
   .home-links h3 { font-size: 18px; }
   .home-links p { margin-top: 4px; }
@@ -367,4 +367,54 @@ nav a { padding: 6px 0; }
 @media (max-width: 960px) {
   .resource-grid { grid-template-columns: 1fr; }
   .resource-grid .channel-card { padding: 16px 20px; }
+}
+
+/* Ilustrações dos atalhos. Cada posição corresponde a uma célula da imagem 3 × 3. */
+.lm-pic {
+  display: inline-block; flex: none; width: var(--pic-size, 60px); height: var(--pic-size, 60px);
+  background: url("icones-portal.webp") no-repeat; background-size: 300% 300%;
+  vertical-align: middle; pointer-events: none;
+}
+.pic-team { background-position: 1.56% 2.08%; }
+.pic-campaign { background-position: 51% 3%; }
+.pic-folder { background-position: 100% 3%; }
+.pic-price { background-position: 1% 51%; }
+.pic-dashboard { background-position: 50% 51%; }
+.pic-calendar { background-position: 100% 50%; }
+.pic-goal { background-position: 0 100%; }
+.pic-report { background-position: 50% 100%; }
+.pic-retention { background-position: 100% 100%; }
+.channel-grid .channel-card { --pic-size: 64px; padding: 16px 20px; font-size: 16px; }
+.market-badge {
+  display: grid; place-items: center; flex: none; width: var(--pic-size); height: var(--pic-size);
+  background: var(--badge-bg); border-radius: 18px;
+}
+.market-badge img { width: 60%; height: 60%; }
+.resource-links { --pic-size: 46px; }
+.resource-grid .channel-card { gap: 12px; }
+.team-drawer-head { --pic-size: 74px; gap: 14px; align-items: center; }
+.team-drawer-head h2 { margin-top: 4px; font-size: clamp(23px, 5vw, 30px); }
+.team-close { flex: none; margin-left: auto; }
+@media (max-width: 840px) {
+  .link-top { --pic-size: 50px; }
+  .channel-grid .channel-card { --pic-size: 54px; padding: 12px 16px; }
+  .market-badge { border-radius: 15px; }
+  .resource-links summary, .resource-grid .channel-card { padding: 12px 16px; }
+}
+@media (max-width: 480px) {
+  .team-drawer-head { --pic-size: 54px; gap: 10px; }
+  .resource-links { --pic-size: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lm-pic, .market-badge { transition: transform .2s ease-out; }
+  :is(.channel-card, .home-links a, .resource-links summary):is(:hover,:focus-visible) :is(.lm-pic, .market-badge) {
+    transform: translateY(-2px);
+  }
+  :is(#teamAccessButton, .home-links a):is(:hover, :focus-visible) .pic-team,
+  .team-drawer.open .pic-team { animation: team-greeting .55s ease-out; }
+  @keyframes team-greeting {
+    0% { transform: none; }
+    35% { transform: translateY(-4px) rotate(-4deg); }
+    70% { transform: translateY(-2px) rotate(3deg); }
+  }
 }

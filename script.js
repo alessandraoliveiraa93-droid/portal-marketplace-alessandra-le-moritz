@@ -178,16 +178,17 @@ const dialogContent = document.querySelector('#dialogContent');
 
 grid.innerHTML = channels.map(channel => `
   <button class="channel-card" type="button" data-channel="${channel.id}">
-    <img class="channel-logo" src="${channel.logo}" alt="">
+    <span class="market-badge" style="--badge-bg:${channel.soft}"><img class="channel-logo" src="${channel.logo}" alt=""></span>
     ${channel.name}<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </button>`).join('') + `
-  <button type="button" class="channel-card" id="teamAccessButton">Rotinas do time<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-  <button type="button" class="channel-card" id="agendaAccessButton">Campanhas<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>`;
+  <button type="button" class="channel-card" id="teamAccessButton"><span aria-hidden="true" class="lm-pic pic-team"></span>Rotinas do time<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  <button type="button" class="channel-card" id="agendaAccessButton"><span aria-hidden="true" class="lm-pic pic-campaign"></span>Campanhas<svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>`;
 
 function openAgenda() {
   dialogContent.innerHTML = `
     <div class="dialog-head" style="--soft:#e8def3">
       
+      <span aria-hidden="true" class="lm-pic pic-campaign"></span>
       <h2>Campanhas</h2>
       <p>Calendário comercial, datas importantes e ações planejadas.</p>
     </div>
