@@ -124,8 +124,8 @@ document.addEventListener('keydown', event => {
 });
 
 const channels = [
-  { id: 'ml', name: 'Mercado Livre', short: 'ML', logo: 'https://cdn.simpleicons.org/mercadolibre/2D3277', description: 'Performance, operação Full e estratégia comercial.', accent: '#987d19', soft: '#fbf2bf' },
-  { id: 'tiktok', name: 'TikTok Shop', short: 'TT', logo: 'https://cdn.simpleicons.org/tiktok/000000', description: 'Conteúdo, lives, afiliados e conversão.', accent: '#373036', soft: '#eee8ed' },
+  { id: 'ml', name: 'Mercado Livre', short: 'ML', logo: 'mercado-livre.svg', description: 'Performance, operação Full e estratégia comercial.', accent: '#987d19', soft: '#fbf2bf' },
+  { id: 'tiktok', name: 'TikTok Shop', short: 'TT', logo: 'tiktok.svg', description: 'Conteúdo, lives, afiliados e conversão.', accent: '#373036', soft: '#eee8ed' },
   { id: 'shopee', name: 'Shopee', short: 'SH', logo: 'shopee.svg', description: 'Campanhas, cupons, mídia e crescimento.', accent: '#b44d36', soft: '#f9ddd3' },
   { id: 'amazon', name: 'Amazon', short: 'AZ', logo: 'amazon.svg', description: 'Catálogo, rentabilidade e desenvolvimento do canal.', accent: '#3d6e8b', soft: '#dcebf2' }
 ];
