@@ -197,7 +197,6 @@ function openAgenda() {
         <div><strong>Calendário pronto para receber suas campanhas</strong><p>As datas serão incluídas conforme o planejamento comercial.</p></div>
       </div>
     </div>`;
-  setupABC(id);
   dialog.showModal();
 }
 
@@ -243,6 +242,7 @@ function openChannel(id) {
       <h3 class="dialog-section-title">Outras informações do canal</h3>
       ${sections.map(item => `<section class="info-block"><span>${item[0]}</span><h3>${item[1]}</h3><p>${item[2]}</p></section>`).join('')}
     </div>`;
+  setupABC(id);
   dialog.showModal();
 }
 
@@ -324,13 +324,14 @@ const menuLinks = document.querySelectorAll('#mainNav a');
 
 function showPage() {
   const hash = location.hash.slice(1);
-  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais' };
+  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais', bases: 'canais' };
   const requested = aliases[hash] || hash;
   const page = pages.find(item => item.dataset.page === requested) || pages[0];
   const home = page.dataset.page === 'inicio';
   if (dialog.open) dialog.close();
   closeTeamDrawer();
   archive.open = false;
+  document.getElementById('resourceLinks').open = hash === 'bases';
   for (const item of pages) item.hidden = item !== page;
   document.querySelector('.back-home').hidden = home;
   for (const link of menuLinks) {

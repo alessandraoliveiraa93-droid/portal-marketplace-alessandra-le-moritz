@@ -341,3 +341,30 @@ nav a { padding: 6px 0; }
 .monthly dd{font-weight:bold;color:var(--purple);margin:5px 0 0}
 .monthly details p{padding:0 24px 22px}
 @media(max-width:600px){.monthly small{float:none;display:block;margin:6px 0 0 19px}.monthly dl{padding:0 14px 14px;grid-template-columns:1fr}.monthly dl div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}}
+
+.resource-links {
+  margin-top: 18px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden;
+}
+.resource-links summary {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+  cursor: pointer; list-style: none; color: var(--purple); font-size: 17px; font-weight: 800;
+}
+.resource-links summary::-webkit-details-marker { display: none; }
+.resource-links summary:hover, .resource-links[open] summary { background: var(--cream); }
+.resource-links summary:focus-visible { outline-offset: -4px; }
+.resource-links svg {
+  flex: none; width: 23px; height: 23px; color: var(--purple);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.resource-links .resource-chevron { margin-left: auto; width: 19px; height: 19px; }
+.resource-links[open] .resource-chevron { transform: rotate(180deg); }
+.resource-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; border-top: 1px solid var(--line); background: var(--line);
+}
+.resource-grid small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); margin-top: 3px; }
+@media (max-width: 960px) {
+  .resource-grid { grid-template-columns: 1fr; }
+  .resource-grid .channel-card { padding: 16px 20px; }
+}
