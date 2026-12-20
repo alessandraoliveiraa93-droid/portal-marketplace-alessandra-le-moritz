@@ -13,6 +13,29 @@
       ['revisao', 'Revisar pendências da semana atual']
     ]
   };
+  const weekendReview = [
+    ['oportunidades', 'Revisar o faturamento de sábado e domingo e identificar possíveis oportunidades de venda'],
+    ['analise', 'Anotar no comentário, em poucas linhas, o que funcionou e o que fez falta no fim de semana'],
+    ['conversa', '16h · Conversar com a Alessandra sobre o fim de semana']
+  ];
+  const specialDates = {
+    '2026-12-22': [
+      { title: 'Ofertas de Natal · 22/12', tasks: [
+        ['natal-margem', 'Simular 5% de desconto sobre o preço do site no automático do Arthur e confirmar que a margem não fica negativa'],
+        ['natal-ofertas', 'Programar as ofertas relâmpago de 24 e 25/12 com o preço validado']
+      ] }
+    ],
+    '2026-12-23': [
+      { title: 'Ofertas do fim de semana · 23/12', tasks: [
+        ['fim-de-semana', 'Programar as ofertas relâmpago de sexta a domingo (25, 26 e 27/12), sem duplicar a de 25/12']
+      ] },
+      { title: 'Última conferência antes do Natal', tasks: [
+        ['natal-check', 'Conferir se as ofertas relâmpago de Natal estão programadas com as datas e os preços corretos'],
+        ['natal-estoque', 'Confirmar que cada anúncio tem mais de 100 peças em estoque em todos os canais'],
+        ['natal-precos', 'Validar os preços De/Por em todos os canais']
+      ] }
+    ]
+  };
   const prefix = 'le-moritz:jessica:';
   const get = id => document.getElementById(id);
   const weekPicker = get('routineWeek');
@@ -20,6 +43,7 @@
   const status = get('saveStatus');
   const comment = get('dayComment');
   const commentStatus = get('commentStatus');
+  const defaultPrompt = comment.placeholder;
   const commentKey = date => prefix + 'dia:' + date + ':comentario';
   const memory = new Map();
   const dateFormat = options => new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', ...options });
@@ -28,6 +52,7 @@
   const shortDate = dateFormat({ day: '2-digit', month: '2-digit' });
   const iso = date => date.toISOString().slice(0, 10);
   const weekday = date => (date.getUTCDay() + 6) % 7;
+  const hasReview = date => weekday(date) === 0 && iso(date) >= '2026-12-21';
   const shift = (date, offset) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + offset));
   const capitalize = value => value[0].toUpperCase() + value.slice(1);
 
@@ -110,21 +135,61 @@
     }
   }
 
+  // A rotina semanal continua usando a segunda-feira como chave. Tarefas avulsas usam a própria data.
+  function extraGroups(day) {
+    const date = iso(day);
+    const index = weekday(day);
+    const groups = [];
+    if (weekly[index]) {
+      groups.push({
+        title: index === 0 ? 'Toda segunda-feira' : 'Toda sexta-feira',
+        tasks: hasReview(day) ? weekly[index].concat(weekendReview) : weekly[index],
+        period: 'semana:' + iso(shift(day, -index))
+      });
+    }
+    for (const group of specialDates[date] || []) {
+      groups.push({ ...group, period: 'dia:' + date });
+    }
+    return groups;
+  }
+
+  function renderExtras() {
+    const extras = get('routineExtras');
+    extras.replaceChildren();
+    for (const { title, tasks, period } of extraGroups(selected)) {
+      const heading = document.createElement('div');
+      heading.className = 'routine-heading';
+      const name = document.createElement('h3');
+      name.textContent = title;
+      const progress = document.createElement('span');
+      progress.setAttribute('aria-live', 'polite');
+      heading.append(name, progress);
+      const list = document.createElement('div');
+      renderTasks(list, tasks, period);
+      extras.append(heading, list);
+    }
+  }
+
   function updateProgress() {
     for (const button of days.children) {
       const date = button.dataset.date;
       const count = daily.filter(([id]) => checked(prefix + 'dia:' + date + ':' + id)).length;
       const day = new Date(date + 'T00:00:00Z');
-      const index = weekday(day);
-      const tasks = weekly[index] || [];
-      const weekKey = prefix + 'semana:' + iso(shift(day, -index)) + ':';
-      const done = tasks.filter(([id]) => checked(weekKey + id)).length;
-      button.querySelector('small').textContent = (count + done) + '/' + (daily.length + tasks.length);
-      button.classList.toggle('complete', count === daily.length && done === tasks.length);
-      if (date === iso(selected)) {
-        get('routineProgress').textContent = count + ' de ' + daily.length;
-        get('weeklyProgress').textContent = done + ' de ' + tasks.length;
-      }
+      const active = date === iso(selected);
+      let total = daily.length;
+      let finished = count;
+      if (active) get('routineProgress').textContent = count + ' de ' + daily.length;
+      extraGroups(day).forEach(({ tasks, period }, index) => {
+        const done = tasks.filter(([id]) => checked(prefix + period + ':' + id)).length;
+        finished += done;
+        total += tasks.length;
+        if (active) {
+          const progress = get('routineExtras').querySelectorAll('.routine-heading span')[index];
+          progress.textContent = done + ' de ' + tasks.length;
+        }
+      });
+      button.querySelector('small').textContent = finished + '/' + total;
+      button.classList.toggle('complete', finished === total);
     }
   }
 
@@ -168,11 +233,10 @@
     }
     get('routineDate').textContent = capitalize(dayLabel.format(selected));
     renderTasks(get('dailyTasks'), daily, 'dia:' + iso(selected));
-    const index = weekday(selected);
-    const tasks = weekly[index] || [];
-    get('weeklyHeading').style.display = tasks.length ? 'flex' : 'none';
-    get('weeklyTitle').textContent = index === 0 ? 'Toda segunda-feira' : 'Toda sexta-feira';
-    renderTasks(get('weeklyTasks'), tasks, 'semana:' + iso(monday));
+    renderExtras();
+    comment.placeholder = hasReview(selected)
+      ? 'Para a conversa das 16h, o que funcionou, o que fez falta e que oportunidade você viu?'
+      : defaultPrompt;
     const key = commentKey(iso(selected));
     get('commentDate').textContent = shortDate.format(selected);
     const value = readValue(key);

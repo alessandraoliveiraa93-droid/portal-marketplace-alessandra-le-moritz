@@ -272,7 +272,7 @@ nav a { padding: 6px 0; }
 #routineDays [aria-pressed="true"] { background: var(--purple); color: white; }
 .routine-heading { justify-content: space-between; margin-top: 20px; }
 .routine-heading h3 { font-size: 17px; color: var(--purple); }
-#routineProgress { font-weight: 700; font-size: 13px; }
+.routine-heading > span { flex: none; white-space: nowrap; font-weight: 700; font-size: 13px; }
 #routineDate, #saveStatus { font-size: 13px; color: var(--muted); margin: 3px 0 8px; }
 .routine label { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px; }
 .routine input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--purple); cursor: pointer; }
