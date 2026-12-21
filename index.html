@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=icones1">
+  <link rel="stylesheet" href="styles.css?v=pdi1">
 </head>
 <body>
   <header class="topbar">
@@ -263,9 +263,30 @@
       <details class="team-accordion" id="jessicaRoutine">
         <summary>
           <span class="drawer-avatar jessica-avatar">JS</span>
-          <span class="drawer-person"><strong>Jéssica</strong><small>Assistente · Rotina diária e semanal</small></span>
+          <span class="drawer-person"><strong>Jéssica</strong><small>Assistente · Rotinas e PDI</small></span>
           <span class="drawer-chevron">⌄</span>
         </summary>
+        <details id="teamPlan" class="pdi">
+          <summary>
+            <span class="lm-pic pic-report" aria-hidden="true"></span>
+            <span>PDI e plano de ação<small>3 pontos de desenvolvimento</small></span>
+          </summary>
+          <div class="pdi-body">
+            <div id="planGate">
+              <p id="planHelp">Selecione o arquivo HTML do plano. Ele fica aberto só nesta aba e não é enviado ao site.</p>
+              <input id="planFile" type="file" accept=".html,text/html" aria-label="Selecionar plano em HTML" hidden>
+              <button id="planUnlock" type="button" aria-describedby="planHelp">Abrir arquivo do PDI</button>
+              <p id="planError" role="alert"></p>
+            </div>
+            <div id="planContent" hidden>
+              <div class="pdi-bar">
+                <small>Plano individual</small>
+                <button type="button" id="planLock">Fechar plano</button>
+              </div>
+              <div id="planSteps"></div>
+            </div>
+          </div>
+        </details>
         <section class="routine" aria-label="Checklist da Jéssica">
           <div class="routine-period">
             <button type="button" id="previousMonth" aria-label="Mês anterior">‹</button>
@@ -309,7 +330,8 @@
   </dialog>
 
   <script src="rotinas.js?v=rotina2212"></script>
-  <script src="script.js?v=icones2"></script>
+  <script src="pdi.js?v=1"></script>
+  <script src="script.js?v=pdi1"></script>
 
 </body>
 </html>

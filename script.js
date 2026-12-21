@@ -325,7 +325,7 @@ const menuLinks = document.querySelectorAll('#mainNav a');
 
 function showPage() {
   const hash = location.hash.slice(1);
-  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais', bases: 'canais' };
+  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais', pdi: 'canais', bases: 'canais' };
   const requested = aliases[hash] || hash;
   const page = pages.find(item => item.dataset.page === requested) || pages[0];
   const home = page.dataset.page === 'inicio';
@@ -345,7 +345,9 @@ function showPage() {
   heading.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (hash === 'agenda') openAgenda();
-  if (hash === 'jessica') {
+  if (hash === 'jessica' || hash === 'pdi') {
+    document.getElementById('teamPlan').open = hash === 'pdi';
+    teamDrawer.scrollTop = 0;
     document.getElementById('jessicaRoutine').open = true;
     openTeamDrawer();
   }
