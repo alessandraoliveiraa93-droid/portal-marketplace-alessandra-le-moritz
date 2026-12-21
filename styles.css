@@ -438,7 +438,20 @@ nav a { padding: 6px 0; }
 .pdi[open] > summary { border-radius: 11px 11px 0 0; }
 .pdi small, .pdi p { display: block; color: var(--muted); font-size: 13px; font-weight: 500; }
 .pdi-body { padding: 16px; }
-#planUnlock { margin-top: 12px; }
+.pdi-drive {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px;
+  border-radius: 9px; background: var(--purple); color: white; font-weight: 800; text-align: center;
+}
+.pdi-drive svg { flex: none; }
+.pdi-drive:hover { background: #663b82; }
+#planAccess { margin: 9px 0 14px; font-size: 12px; text-align: center; }
+#planLocal { border-top: 1px solid var(--line); }
+#planLocal summary { padding: 12px 2px 0; font-size: 13px; }
+#planFile { margin-top: 10px; display: block; max-width: 100%; color: var(--muted); font-size: 13px; }
+#planFile::file-selector-button {
+  border-radius: 7px; padding: 10px; border: 1px solid #d9cbe4;
+  color: var(--purple); background: var(--cream); font: inherit; font-weight: 700; cursor: pointer;
+}
 .pdi p { margin-top: 6px; }
 .pdi-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pdi button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbb8d7; font: inherit; }

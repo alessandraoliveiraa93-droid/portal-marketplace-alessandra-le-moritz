@@ -2,7 +2,6 @@
   'use strict';
   const get = id => document.getElementById(id);
   const field = get('planFile');
-  const open = get('planUnlock');
   const lock = get('planLock');
   const steps = get('planSteps');
   const error = get('planError');
@@ -38,6 +37,7 @@
     support.className = 'pdi-support';
     support.append(element('h4', 'Acompanhamento da gestão'), element('p', step.support));
     box.append(heading, element('small', step.target), element('h4', 'Plano de ação'), actions, support);
+    box.open = i === 0;
     return box;
   }
 
@@ -49,7 +49,7 @@
     steps.replaceChildren();
     get('planContent').hidden = true;
     get('planGate').hidden = false;
-    open.disabled = false;
+    field.disabled = false;
   }
 
   async function loadPlan() {
@@ -57,7 +57,7 @@
     if (!file) return;
     const current = ++attempt;
     field.value = '';
-    open.disabled = true;
+    field.disabled = true;
     error.textContent = '';
     try {
       const plan = await readPlan(file);
@@ -68,15 +68,17 @@
       steps.querySelector('summary').focus({ preventScroll: true });
     } catch {
       if (current !== attempt) return;
-      error.textContent = 'Selecione o arquivo HTML original do plano de ação.';
+      error.textContent = 'Não foi possível ler essa cópia. Selecione o HTML original do plano ou abra o PDF no Google Drive.';
     } finally {
-      if (current === attempt) open.disabled = false;
+      if (current === attempt) field.disabled = false;
     }
   }
 
-  open.addEventListener('click', () => field.click());
   field.addEventListener('change', loadPlan);
-  lock.addEventListener('click', () => { resetPlan(); open.focus(); });
+  lock.addEventListener('click', () => { resetPlan(); field.focus(); });
   window.addEventListener('pagehide', resetPlan);
+  get('teamPlan').addEventListener('toggle', event => {
+    if (!event.currentTarget.open) resetPlan();
+  });
   resetPlan();
 })();

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=pdi1">
+  <link rel="stylesheet" href="styles.css?v=pdi2">
 </head>
 <body>
   <header class="topbar">
@@ -273,10 +273,17 @@
           </summary>
           <div class="pdi-body">
             <div id="planGate">
-              <p id="planHelp">Selecione o arquivo HTML do plano. Ele fica aberto só nesta aba e não é enviado ao site.</p>
-              <input id="planFile" type="file" accept=".html,text/html" aria-label="Selecionar plano em HTML" hidden>
-              <button id="planUnlock" type="button" aria-describedby="planHelp">Abrir arquivo do PDI</button>
-              <p id="planError" role="alert"></p>
+              <a class="pdi-drive" href="https://drive.google.com/file/d/1LxdeWlOtXfjd8amvWrgl0uCZfaPYbIzi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer nofollow" aria-describedby="planAccess">
+                Abrir PDI no Google Drive
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+              </a>
+              <p id="planAccess">PDF de 21/12/2026 · Acesso restrito à conta Google autorizada.</p>
+              <details id="planLocal">
+                <summary>Usar uma cópia em HTML</summary>
+                <p id="planHelp">Se já tiver o arquivo do plano, selecione-o para ler os três pontos aqui. A cópia fica só nesta aba.</p>
+                <input id="planFile" type="file" accept=".html,.htm,text/html" aria-label="Selecionar plano em HTML" aria-describedby="planHelp">
+                <p id="planError" role="alert"></p>
+              </details>
             </div>
             <div id="planContent" hidden>
               <div class="pdi-bar">
@@ -330,7 +337,7 @@
   </dialog>
 
   <script src="rotinas.js?v=rotina2212"></script>
-  <script src="pdi.js?v=1"></script>
+  <script src="pdi.js?v=2"></script>
   <script src="script.js?v=pdi1"></script>
 
 </body>
