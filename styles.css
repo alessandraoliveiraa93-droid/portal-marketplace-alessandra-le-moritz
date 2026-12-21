@@ -446,7 +446,24 @@ nav a { padding: 6px 0; }
 .pdi-drive:hover { background: #663b82; }
 #planAccess { margin: 9px 0 14px; font-size: 12px; text-align: center; }
 #planLocal { border-top: 1px solid var(--line); }
-#planLocal summary { padding: 12px 2px 0; font-size: 13px; }
+#planLocal summary, #planRecovery summary { padding: 12px 2px 0; font-size: 14px; }
+#planLocal summary svg { flex: none; }
+#planRecovery { margin-top: 12px; border-top: 1px solid var(--line); }
+.pdi form { min-width: 0; margin: 0; }
+.pdi label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-weight: 800; color: var(--purple); margin: 14px 0 4px; }
+.pdi label[for="planKey"] { margin-top: 0; }
+.pdi input[type="password"] {
+  display: block; padding: 9px 12px; width: 100%; font: inherit; font-size: 16px;
+  border: 1px solid #cbb8d7; border-radius: 8px; background: white; color: var(--ink);
+}
+.pdi form button, #planForget { width: 100%; min-height: 44px; margin-top: 12px; }
+.pdi button:disabled { cursor: wait; opacity: .6; }
+#planForget { color: #872626; background: #fff2f1; font-size: 13px; }
+#planNotice { color: #255d54; }
+#planNotice:empty { display: none; }
+#planSteps { overflow-wrap: anywhere; }
+#planHelp { margin-top: 10px; }
+#planFile { width: 100%; }
 #planFile { margin-top: 10px; display: block; max-width: 100%; color: var(--muted); font-size: 13px; }
 #planFile::file-selector-button {
   border-radius: 7px; padding: 10px; border: 1px solid #d9cbe4;

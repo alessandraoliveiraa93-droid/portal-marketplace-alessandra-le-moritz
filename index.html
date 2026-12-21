@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=pdi2">
+  <link rel="stylesheet" href="styles.css?v=pdi3">
 </head>
 <body>
   <header class="topbar">
@@ -277,19 +277,46 @@
                 Abrir PDI no Google Drive
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
               </a>
-              <p id="planAccess">PDF de 21/12/2026 · Acesso restrito à conta Google autorizada.</p>
-              <details id="planLocal">
-                <summary>Usar uma cópia em HTML</summary>
-                <p id="planHelp">Se já tiver o arquivo do plano, selecione-o para ler os três pontos aqui. A cópia fica só nesta aba.</p>
-                <input id="planFile" type="file" accept=".html,.htm,text/html" aria-label="Selecionar plano em HTML" aria-describedby="planHelp">
-                <p id="planError" role="alert"></p>
+              <p id="planAccess">PDF de 21/12/2026 · Use uma das duas contas autorizadas.</p>
+              <details id="planLocal" hidden>
+                <summary>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                  Criar senha para ler aqui
+                </summary>
+                <p id="planHelp">Na primeira vez, baixe o PDF do Drive e selecione o arquivo abaixo. Crie uma senha pessoal para abrir o plano neste navegador.</p>
+                <form id="planSetup" autocomplete="off">
+                  <label for="planFile">Arquivo do PDI</label>
+                  <input id="planFile" type="file" accept=".pdf,application/pdf,.html,.htm,text/html" aria-describedby="planHelp" required>
+                  <label for="planPassword">Nova senha <small>Mínimo de 12 caracteres</small></label>
+                  <input id="planPassword" type="password" minlength="12" maxlength="256" autocomplete="new-password" required>
+                  <label for="planConfirm">Repita a senha</label>
+                  <input id="planConfirm" type="password" minlength="12" maxlength="256" autocomplete="new-password" required>
+                  <p>A senha protege só a cópia criptografada neste navegador. Use uma senha diferente da sua conta Google.</p>
+                  <button id="planSave" type="submit">Salvar com senha e abrir</button>
+                </form>
               </details>
             </div>
+            <div id="planLocked" hidden>
+              <form id="planLogin" autocomplete="off">
+                <label for="planKey">Senha do PDI</label>
+                <input id="planKey" type="password" autocomplete="off" maxlength="256" required aria-describedby="planKeyNote">
+                <button type="submit" id="planUnlock">Abrir plano</button>
+                <p id="planKeyNote">Esta senha vale apenas neste navegador.</p>
+              </form>
+              <details id="planRecovery">
+                <summary>Esqueci a senha</summary>
+                <p>Remova a cópia deste navegador e configure outra senha com o PDF do Drive. O arquivo do Drive e o checklist serão mantidos.</p>
+                <button type="button" id="planForget">Remover cópia deste navegador</button>
+              </details>
+            </div>
+            <p id="planError" role="alert"></p>
+            <p id="planNotice" role="status"></p>
             <div id="planContent" hidden>
               <div class="pdi-bar">
                 <small>Plano individual</small>
-                <button type="button" id="planLock">Fechar plano</button>
+                <button type="button" id="planLock">Bloquear</button>
               </div>
+              <p>O plano bloqueia ao sair da aba ou após 5 minutos sem atividade.</p>
               <div id="planSteps"></div>
             </div>
           </div>
@@ -337,7 +364,7 @@
   </dialog>
 
   <script src="rotinas.js?v=rotina2212"></script>
-  <script src="pdi.js?v=2"></script>
+  <script src="pdi.js?v=3"></script>
   <script src="script.js?v=pdi1"></script>
 
 </body>
