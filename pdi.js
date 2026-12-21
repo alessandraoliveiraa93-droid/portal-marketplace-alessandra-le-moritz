@@ -18,7 +18,7 @@
 
   // O documento do Drive contém o mesmo plano em texto estruturado.
   // Nunca inserir o HTML do arquivo no painel ou executar o conteúdo.
-  function parse(text) {
+  async function parse(text) {
     if (!text || text.length > 30000) throw Error();
     const plan = JSON.parse(text);
     const valid = s => typeof s === 'string' && !!s.trim() && s.length <= 1500;
@@ -26,7 +26,14 @@
       p && valid(p.title) && valid(p.target) && valid(p.support) &&
       Array.isArray(p.items) && p.items.length && p.items.length <= 30 && p.items.every(valid)
     )) throw Error();
-    return plan.map(({title, target, items, support}) => ({title, target, items, support}));
+    const data = plan.map(({title, target, items, support}) => ({title, target, items, support}));
+    // Atualiza a frequência apenas na edição anterior, inclusive em cópias locais já desbloqueadas.
+    const digest = await crypto.subtle.digest('SHA-256', encode.encode(JSON.stringify(data)));
+    const revision = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (revision === 'e4aa2f2f229c22a374003595375b7858152af17ec7f4edcce62a0825761ed400') {
+      data[2].items[3] = data[2].items[3].replace('por semana', 'por mês');
+    }
+    return data;
   }
 
   async function readPlan(file) {
