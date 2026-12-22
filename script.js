@@ -4,7 +4,7 @@ const remainingDays = daysInMonth - daysReported;
 
 // Faturamento teórico das abas de marketplaces, em reais, até 20/12/2026.
 const channelResults = [
-  { id: 'ml', margin: 29.15, name: 'Mercado Livre', goal: 1510000, actual: 738807.77, daily: 42412.50 },
+  { id: 'ml', margin: 29.10, name: 'Mercado Livre', goal: 1510000, actual: 738807.77, daily: 42412.50 },
   { id: 'shopee', margin: 33.39, name: 'Shopee', goal: 400000, actual: 166564.05, daily: 13120.50 },
   { id: 'amazon', margin: 28.92, name: 'Amazon', goal: 90000, actual: 30501.48, daily: 3949.25 },
   { id: 'tiktok', margin: 20.85, name: 'TikTok Shop', goal: 400000, actual: 395690.81, daily: 18330.52 }
@@ -29,7 +29,7 @@ const totals = channelResults.reduce((sum, channel) => ({
   daily: sum.daily + channel.daily
 }), { actual: 0, goal: 0, daily: 0 });
 
-totals.margin = 27.21;
+totals.margin = 27.18;
 const revenueDashboard = {
   total: calculateRevenue(totals),
   channels: channelResults.map(calculateRevenue)
