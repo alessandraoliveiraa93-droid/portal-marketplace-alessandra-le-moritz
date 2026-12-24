@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=pdi3">
+  <link rel="stylesheet" href="styles.css?v=diario1">
 </head>
 <body>
   <header class="topbar">
@@ -35,6 +35,7 @@
         <div class="month-overview">
           <div class="month-heading"><h2>Dezembro de 2026</h2><span>Até 22/12</span></div>
           <div id="homeRevenue"></div>
+          <a href="#diario">Ver faturamento por dia <span aria-hidden="true">→</span></a>
           <a href="#faturamento">Ver desempenho por canal <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -46,7 +47,7 @@
             <svg class="access-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </div>
           <h3>Metas</h3>
-          <p>Faturamento, meta diária e projeção de fechamento por canal.</p>
+          <p>Faturamento diário, ticket médio, Ads e projeção por canal.</p>
         </a>
         <a href="#fechamento">
           <div class="link-top">
@@ -86,6 +87,7 @@
       </div>
 
       <div class="revenue-summary" id="revenueSummary" aria-label="Resumo geral do faturamento"></div>
+      <div id="dailyOverview" data-period="2026-12"></div>
 
       <div class="revenue-panel">
         <div class="panel-heading">
@@ -365,7 +367,7 @@
 
   <script src="rotinas.js?v=rotina2212"></script>
   <script src="pdi.js?v=4"></script>
-  <script src="script.js?v=dez2212"></script>
+  <script src="script.js?v=dez2212-diario1"></script>
 
 </body>
 </html>

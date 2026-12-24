@@ -38,6 +38,200 @@ const revenueDashboard = {
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const percentage = value => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value) + '%';
 
+// CPA: uma linha por dia, em ordem, até daysReported. Atualizar também data-period no HTML.
+// [dia, pedidos pagos, faturamento, ticket da CPA, Ads, TikTok Ads (só TikTok)].
+// Valores monetários em centavos. Ads do TikTok = GMV Max + TikTok Ads.
+// null = sem confirmação no período; um zero lançado é um valor válido.
+const dailyCPA = {
+  period: '2026-12',
+  adsNote: 'Inclui o GMV Max. A verba adicional de TikTok Ads tem datas divergentes na CPA e ficou de fora. A margem da CPA está sujeita a revisão.',
+  ml: [
+    [1, 224, 2963744, 13231, 244893],
+    [2, 216, 3052080, 14130, 315171],
+    [3, 176, 3025968, 17193, 283959],
+    [4, 150, 2374200, 15828, 239890],
+    [5, 143, 2289287, 16009, 237838],
+    [6, 192, 3210624, 16722, 271075],
+    [7, 184, 2838752, 15428, 230250],
+    [8, 168, 2802576, 16682, 226802],
+    [9, 208, 3131440, 15055, 306875],
+    [10, 279, 4128642, 14798, 322045],
+    [11, 320, 4787520, 14961, 386241],
+    [12, 303, 4512276, 14892, 428153],
+    [13, 303, 4768614, 15738, 428338],
+    [14, 339, 4976520, 14680, 435865],
+    [15, 326, 4965632, 15232, 345442],
+    [16, 313, 4812062, 15374, 327746],
+    [17, 290, 4372620, 15078, 370549],
+    [18, 250, 3572750, 14291, 385820],
+    [19, 221, 3054220, 13820, 306984],
+    [20, 325, 4241250, 13050, 441117],
+    [21, 273, 3878511, 14207, 331142],
+    [22, 180, 2917800, 16210, 293098]
+  ],
+  shopee: [
+    [1, 26, 394771, 15183, 104972],
+    [2, 43, 661832, 15391, 112508],
+    [3, 31, 465183, 15006, 59387],
+    [4, 28, 477789, 17064, 31201],
+    [5, 42, 676080, 16097, 81718],
+    [6, 55, 921203, 16749, 116636],
+    [7, 30, 526190, 17540, 88762],
+    [8, 50, 745983, 14920, 279415],
+    [9, 59, 928799, 15742, 132917],
+    [10, 53, 743900, 14036, 75504],
+    [11, 58, 830200, 14314, 104909],
+    [12, 100, 1360200, 13602, 199858],
+    [13, 72, 952200, 13225, 165741],
+    [14, 69, 1069500, 15500, 177885],
+    [15, 64, 997400, 15584, 157470],
+    [16, 55, 818900, 14889, 131036],
+    [17, 76, 1139245, 14990, 190820],
+    [18, 51, 762600, 14953, 105134],
+    [19, 62, 872380, 14071, 148805],
+    [20, 92, 1312050, 14261, 205843],
+    [21, 80, 1168885, 14611, 187232],
+    [22, 61, 864630, 14174, 125522]
+  ],
+  amazon: [
+    [1, 2, 31200, 15600, 50243],
+    [2, 8, 113060, 14132, 69148],
+    [3, 7, 87660, 12523, 52022],
+    [4, 18, 221272, 12293, 55113],
+    [5, 20, 349770, 17489, 57896],
+    [6, 17, 226183, 13305, 56555],
+    [7, 7, 87533, 12505, 0],
+    [8, 1, 11700, 11700, 0],
+    [9, 9, 158564, 17618, 6833],
+    [10, 7, 94500, 13500, 12321],
+    [11, 10, 181597, 18160, 21563],
+    [12, 5, 71770, 14354, 24797],
+    [13, 12, 235311, 19609, 19069],
+    [14, 6, 90898, 15150, 25292],
+    [15, 2, 22200, 11100, 18947],
+    [16, 10, 163145, 16315, 10149],
+    [17, 9, 165445, 18383, 13878],
+    [18, 13, 182361, 14028, 18719],
+    [19, 11, 161054, 14641, 43765],
+    [20, 29, 394925, 13618, 62527],
+    [21, 9, 138225, 15358, 64126],
+    [22, 10, 144883, 14488, 48818]
+  ],
+  tiktok: [
+    [1, 43, 602211, 14005, 148596, null],
+    [2, 46, 605981, 13174, 135914, null],
+    [3, 52, 650200, 12504, 139152, null],
+    [4, 59, 681627, 11553, 167744, null],
+    [5, 176, 1954160, 11103, 412320, null],
+    [6, 314, 3567624, 11362, 738591, null],
+    [7, 218, 2662093, 12211, 559993, null],
+    [8, 112, 1426773, 12739, 279415, null],
+    [9, 99, 1199933, 12121, 362049, null],
+    [10, 135, 1775724, 13154, 502290, null],
+    [11, 177, 2297900, 12982, 507448, null],
+    [12, 180, 2458016, 13656, 507448, null],
+    [13, 223, 2987364, 13396, 619581, null],
+    [14, 215, 2831536, 13170, 544594, null],
+    [15, 189, 2517242, 13319, 528534, null],
+    [16, 238, 3120864, 13113, 653057, null],
+    [17, 178, 2296640, 12902, 498411, null],
+    [18, 158, 2067001, 13082, 478619, null],
+    [19, 157, 2033140, 12950, 443188, null],
+    [20, 144, 1833052, 12730, 395197, null],
+    [21, 121, 1548374, 12796, 360725, null],
+    [22, 115, 1483472, 12900, 324421, null]
+  ]
+};
+
+function combineDaily(rows) {
+  const sum = key => rows.reduce((amount, row) => amount + row[key], 0);
+  const sales = sum('sales');
+  const orders = rows.every(row => row.orders !== null) ? sum('orders') : null;
+  const withAds = rows.filter(row => row.ads !== null);
+  return {
+    sales, orders,
+    ticket: orders ? Math.round(sales / orders) : null,
+    ads: withAds.length ? withAds.reduce((amount, row) => amount + row.ads, 0) : null,
+    partial: rows.some(row => row.partial)
+  };
+}
+
+function buildDailyReports(source) {
+  const period = document.getElementById('dailyOverview').dataset.period;
+  if (source.period !== period || !daysReported || daysReported > daysInMonth) return null;
+  const reports = {};
+  const valid = n => Number.isSafeInteger(n) && n >= 0;
+  for (const channel of channelResults) {
+    const data = source[channel.id];
+    if (data?.length !== daysReported) return null;
+    const rows = [];
+    for (const [day, orders, sales, ticket, ads, extra] of data) {
+      if (day !== rows.length + 1 || !valid(sales)) return null;
+      const spend = channel.id === 'tiktok' ? [ads, extra] : [ads];
+      const known = spend.filter(valid);
+      rows.push({
+        day, sales, orders: valid(orders) ? orders : null,
+        ticket: valid(ticket) && orders !== 0 ? ticket : null,
+        ads: known.length ? known.reduce((a, b) => a + b, 0) : null,
+        partial: known.length !== spend.length
+      });
+    }
+    const total = combineDaily(rows);
+    if (total.sales !== Math.round(channel.actual * 100) ||
+        rows[daysReported - 1].sales !== Math.round(channel.daily * 100)) return null;
+    reports[channel.id] = { rows, total };
+  }
+  const rows = Array.from({ length: daysReported }, (_, index) => ({
+    day: index + 1,
+    ...combineDaily(channelResults.map(channel => reports[channel.id].rows[index]))
+  }));
+  reports.all = { rows, total: combineDaily(rows) };
+  return reports;
+}
+
+const dailyReports = buildDailyReports(dailyCPA);
+const dailyMoney = cents => cents === null ? '—' : currency.format(cents / 100);
+const dailyCount = new Intl.NumberFormat('pt-BR');
+const dailyNumber = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dailyAmount = value => value === null ? '—' : dailyNumber.format(value / 100);
+
+function renderDailyReport(channel) {
+  if (!dailyReports) return '<p class="daily-pending">Detalhamento diário em conferência.</p>';
+  const { rows, total } = dailyReports[channel?.id ?? 'all'];
+  const [year, month] = dailyCPA.period.split('-');
+  const date = day => String(day).padStart(2, '0') + '/' + month;
+  const range = (daysReported > 1 ? '01 a ' : '') + date(daysReported) + '/' + year;
+  const name = channel?.name ?? 'Todos os canais';
+  const partial = total.partial ? ' (parcial)' : '';
+  const values = row => `
+    <td>${dailyAmount(row.sales)}</td>
+    <td class="daily-orders">${row.orders === null ? '—' : dailyCount.format(row.orders)}</td>
+    <td>${dailyAmount(row.ticket)}</td>
+    <td>${dailyAmount(row.ads)}${row.partial ? '<sup aria-label="parcial">*</sup>' : ''}</td>`;
+  return `
+    <details class="daily-report">
+      <summary>
+        <span class="daily-title">Faturamento por dia<small>${channel ? '' : 'Todos os canais · '}${range}</small></span>
+        <span class="daily-stat">Ticket médio<strong>${dailyMoney(total.ticket)}</strong></span>
+        <span class="daily-stat"><span class="daily-ad-label">Investimento em </span>Ads${partial}<strong>${dailyMoney(total.ads)}</strong></span>
+        <span class="daily-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="daily-notes">
+        <p>Valores em R$. ${channel ? 'Ticket diário conforme a CPA. ' : ''}Ticket ${channel ? 'do período' : 'geral'} = faturamento ÷ pedidos pagos.</p>
+        ${total.partial ? '<p class="daily-warning">* Investimento parcial. ' + (dailyCPA.adsNote || 'Há valores de Ads em conferência.') + '</p>' : ''}
+      </div>
+      <div class="daily-scroll" tabindex="0" role="region" aria-label="Resultados por dia · ${name}">
+        <table aria-label="${name} · ${range} · Valores em reais">
+          <thead><tr><th scope="col">Dia</th><th scope="col">Faturamento</th><th scope="col" class="daily-orders">Pedidos pagos</th><th scope="col">Ticket médio</th><th scope="col">Ads</th></tr></thead>
+          <tbody>${rows.slice().reverse().map(row => `
+            <tr><th scope="row">${date(row.day)}</th>${values(row)}</tr>`).join('')}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th>${values(total)}</tr></tfoot>
+        </table>
+      </div>
+    </details>`;
+}
+
 function renderRevenueDashboard() {
   const summary = document.querySelector('#revenueSummary');
   const list = document.querySelector('#revenueChannelList');
@@ -70,6 +264,7 @@ function renderRevenueDashboard() {
     </article>
   `;
 
+  document.getElementById('dailyOverview').innerHTML = renderDailyReport();
   list.innerHTML = revenueDashboard.channels.map(channel => {
     const actualWidth = Math.min((channel.actual / channel.goal) * 100, 100);
     const projectionWidth = Math.min((channel.projection / channel.goal) * 100, 100);
@@ -89,6 +284,7 @@ function renderRevenueDashboard() {
           <div class="revenue-metric negative"><span>Falta</span><strong>${currency.format(channel.gap)}</strong></div>
           <div class="revenue-metric"><span>Projeção</span><strong>${currency.format(channel.projection)}</strong></div>
         </div>
+        ${renderDailyReport(channel)}
       </article>
     `;
   }).join('');
@@ -223,6 +419,7 @@ function openChannel(id) {
       <div class="channel-kpi projection"><span>Projeção</span><strong>${currency.format(performance.projection)}</strong></div>
       <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 22/12</span><strong>${percentage(performance.margin)}</strong></div>
     </div>
+    ${renderDailyReport(performance)}
     <details class="abc">
       <summary>Curva ABC por SKU <small id="abcStatus">Aguardando base</small></summary>
       <p>Participação no faturamento do canal em dezembro de 2026. Cada SKU entra na faixa que ajuda a completar.</p>
@@ -316,6 +513,10 @@ document.getElementById('homeRevenue').innerHTML = `
   <p>Faturamento acumulado</p>
   <strong>${currency.format(actual)}</strong>
   <p>22/12: ${currency.format(totals.daily)} · Margem do mês: ${percentage(totals.margin)}</p>
+  ${dailyReports ? `<dl class="home-daily">
+    <div><dt>Ticket médio</dt><dd>${dailyMoney(dailyReports.all.total.ticket)}</dd></div>
+    <div><dt>Ads${dailyReports.all.total.partial ? ' (parcial)' : ''}</dt><dd>${dailyMoney(dailyReports.all.total.ads)}</dd></div>
+  </dl>` : ''}
   <progress value="${actual}" max="${goal}" aria-label="Progresso da meta mensal"></progress>
   <div><b>${percentage(attainment)}</b><span>Meta de ${currency.format(goal)}</span></div>
 `;
@@ -325,7 +526,7 @@ const menuLinks = document.querySelectorAll('#mainNav a');
 
 function showPage() {
   const hash = location.hash.slice(1);
-  const aliases = { 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais', pdi: 'canais', bases: 'canais' };
+  const aliases = { diario: 'faturamento', 'retencao-2026-12-16': 'retencao', agenda: 'canais', jessica: 'canais', pdi: 'canais', bases: 'canais' };
   const requested = aliases[hash] || hash;
   const page = pages.find(item => item.dataset.page === requested) || pages[0];
   const home = page.dataset.page === 'inicio';
@@ -344,6 +545,14 @@ function showPage() {
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  if (hash === 'diario') {
+    const report = document.querySelector('#dailyOverview details');
+    if (report) {
+      report.open = true;
+      report.querySelector('summary').focus({ preventScroll: true });
+      document.getElementById('dailyOverview').scrollIntoView();
+    }
+  }
   if (hash === 'agenda') openAgenda();
   if (hash === 'jessica' || hash === 'pdi') {
     document.getElementById('teamPlan').open = hash === 'pdi';
