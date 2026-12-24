@@ -40,11 +40,11 @@ const percentage = value => new Intl.NumberFormat('pt-BR', { minimumFractionDigi
 
 // CPA: uma linha por dia, em ordem, até daysReported. Atualizar também data-period no HTML.
 // [dia, pedidos pagos, faturamento, ticket da CPA, Ads, TikTok Ads (só TikTok)].
-// Valores monetários em centavos. Ads do TikTok = GMV Max + TikTok Ads.
-// null = sem confirmação no período; um zero lançado é um valor válido.
+// Valores monetários em centavos. TikTok: GMV Max (interno) + TikTok Ads (externo).
+// null = sem lançamento; zero explícito é válido. Sinalizar divergências em adsNote.
 const dailyCPA = {
   period: '2026-12',
-  adsNote: 'Inclui o GMV Max. A verba adicional de TikTok Ads tem datas divergentes na CPA e ficou de fora. A margem da CPA está sujeita a revisão.',
+  adsNote: 'TikTok Ads de 01 a 20/12 incluído conforme a CPA, com datas de julho na origem. Em 21 e 22/12, só há GMV Max. Investimento e margem sujeitos a revisão.',
   ml: [
     [1, 224, 2963744, 13231, 244893],
     [2, 216, 3052080, 14130, 315171],
@@ -118,40 +118,44 @@ const dailyCPA = {
     [22, 10, 144883, 14488, 48818]
   ],
   tiktok: [
-    [1, 43, 602211, 14005, 148596, null],
-    [2, 46, 605981, 13174, 135914, null],
-    [3, 52, 650200, 12504, 139152, null],
-    [4, 59, 681627, 11553, 167744, null],
-    [5, 176, 1954160, 11103, 412320, null],
-    [6, 314, 3567624, 11362, 738591, null],
-    [7, 218, 2662093, 12211, 559993, null],
-    [8, 112, 1426773, 12739, 279415, null],
-    [9, 99, 1199933, 12121, 362049, null],
-    [10, 135, 1775724, 13154, 502290, null],
-    [11, 177, 2297900, 12982, 507448, null],
-    [12, 180, 2458016, 13656, 507448, null],
-    [13, 223, 2987364, 13396, 619581, null],
-    [14, 215, 2831536, 13170, 544594, null],
-    [15, 189, 2517242, 13319, 528534, null],
-    [16, 238, 3120864, 13113, 653057, null],
-    [17, 178, 2296640, 12902, 498411, null],
-    [18, 158, 2067001, 13082, 478619, null],
-    [19, 157, 2033140, 12950, 443188, null],
-    [20, 144, 1833052, 12730, 395197, null],
+    [1, 43, 602211, 14005, 148596, 100132],
+    [2, 46, 605981, 13174, 135914, 100082],
+    [3, 52, 650200, 12504, 139152, 100090],
+    [4, 59, 681627, 11553, 167744, 99859],
+    [5, 176, 1954160, 11103, 412320, 99490],
+    [6, 314, 3567624, 11362, 738591, 100141],
+    [7, 218, 2662093, 12211, 559993, 100115],
+    [8, 112, 1426773, 12739, 279415, 100254],
+    [9, 99, 1199933, 12121, 362049, 100030],
+    [10, 135, 1775724, 13154, 502290, 100089],
+    [11, 177, 2297900, 12982, 507448, 100023],
+    [12, 180, 2458016, 13656, 507448, 99348],
+    [13, 223, 2987364, 13396, 619581, 100138],
+    [14, 215, 2831536, 13170, 544594, 99891],
+    [15, 189, 2517242, 13319, 528534, 100318],
+    [16, 238, 3120864, 13113, 653057, 100119],
+    [17, 178, 2296640, 12902, 498411, 100027],
+    [18, 158, 2067001, 13082, 478619, 99941],
+    [19, 157, 2033140, 12950, 443188, 99566],
+    [20, 144, 1833052, 12730, 395197, 100226],
     [21, 121, 1548374, 12796, 360725, null],
     [22, 115, 1483472, 12900, 324421, null]
   ]
 };
 
+function sumReported(values) {
+  const known = values.filter(Number.isSafeInteger);
+  return known.length ? known.reduce((a, b) => a + b, 0) : null;
+}
+
 function combineDaily(rows) {
   const sum = key => rows.reduce((amount, row) => amount + row[key], 0);
   const sales = sum('sales');
   const orders = rows.every(row => row.orders !== null) ? sum('orders') : null;
-  const withAds = rows.filter(row => row.ads !== null);
   return {
     sales, orders,
     ticket: orders ? Math.round(sales / orders) : null,
-    ads: withAds.length ? withAds.reduce((amount, row) => amount + row.ads, 0) : null,
+    ads: sumReported(rows.map(row => row.ads)),
     partial: rows.some(row => row.partial)
   };
 }
@@ -172,11 +176,15 @@ function buildDailyReports(source) {
       rows.push({
         day, sales, orders: valid(orders) ? orders : null,
         ticket: valid(ticket) && orders !== 0 ? ticket : null,
-        ads: known.length ? known.reduce((a, b) => a + b, 0) : null,
+        ads: sumReported(known),
         partial: known.length !== spend.length
       });
     }
     const total = combineDaily(rows);
+    if (channel.id === 'tiktok') {
+      total.gmvMax = sumReported(data.map(row => row[4]).filter(valid));
+      total.tiktokAds = sumReported(data.map(row => row[5]).filter(valid));
+    }
     if (total.sales !== Math.round(channel.actual * 100) ||
         rows[daysReported - 1].sales !== Math.round(channel.daily * 100)) return null;
     reports[channel.id] = { rows, total };
@@ -202,7 +210,10 @@ function renderDailyReport(channel) {
   const date = day => String(day).padStart(2, '0') + '/' + month;
   const range = (daysReported > 1 ? '01 a ' : '') + date(daysReported) + '/' + year;
   const name = channel?.name ?? 'Todos os canais';
-  const partial = total.partial ? ' (parcial)' : '';
+  const includesTikTok = !channel || channel.id === 'tiktok';
+  const note = includesTikTok ? dailyCPA.adsNote : '';
+  const partial = total.partial ? ' (parcial)' : note ? ' (provisório)' : '';
+  const tiktok = dailyReports.tiktok.total;
   const values = row => `
     <td>${dailyAmount(row.sales)}</td>
     <td class="daily-orders">${row.orders === null ? '—' : dailyCount.format(row.orders)}</td>
@@ -218,7 +229,8 @@ function renderDailyReport(channel) {
       </summary>
       <div class="daily-notes">
         <p>Valores em R$. ${channel ? 'Ticket diário conforme a CPA. ' : ''}Ticket ${channel ? 'do período' : 'geral'} = faturamento ÷ pedidos pagos.</p>
-        ${total.partial ? '<p class="daily-warning">* Investimento parcial. ' + (dailyCPA.adsNote || 'Há valores de Ads em conferência.') + '</p>' : ''}
+        ${includesTikTok ? `<p><strong>TikTok Shop:</strong> GMV Max (interno) ${dailyMoney(tiktok.gmvMax)} + TikTok Ads (externo) ${dailyMoney(tiktok.tiktokAds)}.</p>` : ''}
+        ${total.partial || note ? `<p class="daily-warning">${total.partial ? '* Investimento parcial. ' : ''}${note || 'Há valores de Ads em conferência.'}</p>` : ''}
       </div>
       <div class="daily-scroll" tabindex="0" role="region" aria-label="Resultados por dia · ${name}">
         <table aria-label="${name} · ${range} · Valores em reais">
@@ -515,7 +527,7 @@ document.getElementById('homeRevenue').innerHTML = `
   <p>22/12: ${currency.format(totals.daily)} · Margem do mês: ${percentage(totals.margin)}</p>
   ${dailyReports ? `<dl class="home-daily">
     <div><dt>Ticket médio</dt><dd>${dailyMoney(dailyReports.all.total.ticket)}</dd></div>
-    <div><dt>Ads${dailyReports.all.total.partial ? ' (parcial)' : ''}</dt><dd>${dailyMoney(dailyReports.all.total.ads)}</dd></div>
+    <div><dt>Ads${dailyReports.all.total.partial ? ' (parcial)' : dailyCPA.adsNote ? ' (provisório)' : ''}</dt><dd>${dailyMoney(dailyReports.all.total.ads)}</dd></div>
   </dl>` : ''}
   <progress value="${actual}" max="${goal}" aria-label="Progresso da meta mensal"></progress>
   <div><b>${percentage(attainment)}</b><span>Meta de ${currency.format(goal)}</span></div>
