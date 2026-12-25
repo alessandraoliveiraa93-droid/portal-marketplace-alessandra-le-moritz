@@ -1,13 +1,13 @@
-const daysReported = 22;
+const daysReported = 23;
 const daysInMonth = 31;
 const remainingDays = daysInMonth - daysReported;
 
-// Faturamento teórico das abas de marketplaces, em reais, até 22/12/2026.
+// Faturamento teórico das abas de marketplaces, em reais, até 23/12/2026.
 const channelResults = [
-  { id: 'ml', margin: 29.20, name: 'Mercado Livre', goal: 1510000, actual: 806770.88, daily: 29178.00 },
-  { id: 'shopee', margin: 33.52, name: 'Shopee', goal: 400000, actual: 186899.20, daily: 8646.30 },
-  { id: 'amazon', margin: 27.52, name: 'Amazon', goal: 90000, actual: 33332.56, daily: 1448.83 },
-  { id: 'tiktok', margin: 21.11, name: 'TikTok Shop', goal: 400000, actual: 426009.27, daily: 14834.72 }
+  { id: 'ml', margin: 29.32, name: 'Mercado Livre', goal: 1510000, actual: 829090.58, daily: 22319.70 },
+  { id: 'shopee', margin: 33.62, name: 'Shopee', goal: 400000, actual: 192572.85, daily: 5673.65 },
+  { id: 'amazon', margin: 27.52, name: 'Amazon', goal: 90000, actual: 35810.51, daily: 2477.95 },
+  { id: 'tiktok', margin: 21.23, name: 'TikTok Shop', goal: 400000, actual: 436999.77, daily: 10990.50 }
 ];
 
 function calculateRevenue(result) {
@@ -29,7 +29,7 @@ const totals = channelResults.reduce((sum, channel) => ({
   daily: sum.daily + channel.daily
 }), { actual: 0, goal: 0, daily: 0 });
 
-totals.margin = 27.35;
+totals.margin = 27.47;
 const revenueDashboard = {
   total: calculateRevenue(totals),
   channels: channelResults.map(calculateRevenue)
@@ -44,7 +44,7 @@ const percentage = value => new Intl.NumberFormat('pt-BR', { minimumFractionDigi
 // null = sem lançamento; zero explícito é válido. Sinalizar divergências em adsNote.
 const dailyCPA = {
   period: '2026-12',
-  adsNote: 'TikTok Ads de 01 a 20/12 incluído conforme a CPA, com datas de julho na origem. Em 21 e 22/12, só há GMV Max. Investimento e margem sujeitos a revisão.',
+  adsNote: 'TikTok Ads de 01 a 20/12 incluído conforme a CPA, com datas de julho na origem. De 21 a 23/12, só há GMV Max. Investimento e margem sujeitos a revisão.',
   ml: [
     [1, 224, 2963744, 13231, 244893],
     [2, 216, 3052080, 14130, 315171],
@@ -67,7 +67,8 @@ const dailyCPA = {
     [19, 221, 3054220, 13820, 306984],
     [20, 325, 4241250, 13050, 441117],
     [21, 273, 3878511, 14207, 331142],
-    [22, 180, 2917800, 16210, 293098]
+    [22, 180, 2917800, 16210, 293098],
+    [23, 130, 2231970, 17169, 276912]
   ],
   shopee: [
     [1, 26, 394771, 15183, 104972],
@@ -91,7 +92,8 @@ const dailyCPA = {
     [19, 62, 872380, 14071, 148805],
     [20, 92, 1312050, 14261, 205843],
     [21, 80, 1168885, 14611, 187232],
-    [22, 61, 864630, 14174, 125522]
+    [22, 61, 864630, 14174, 125522],
+    [23, 39, 567365, 14548, 83515]
   ],
   amazon: [
     [1, 2, 31200, 15600, 50243],
@@ -115,7 +117,8 @@ const dailyCPA = {
     [19, 11, 161054, 14641, 43765],
     [20, 29, 394925, 13618, 62527],
     [21, 9, 138225, 15358, 64126],
-    [22, 10, 144883, 14488, 48818]
+    [22, 10, 144883, 14488, 48818],
+    [23, 16, 247795, 15487, 56301]
   ],
   tiktok: [
     [1, 43, 602211, 14005, 148596, 100132],
@@ -139,7 +142,8 @@ const dailyCPA = {
     [19, 157, 2033140, 12950, 443188, 99566],
     [20, 144, 1833052, 12730, 395197, 100226],
     [21, 121, 1548374, 12796, 360725, null],
-    [22, 115, 1483472, 12900, 324421, null]
+    [22, 115, 1483472, 12900, 324421, null],
+    [23, 86, 1099050, 12780, 247055, null]
   ]
 };
 
@@ -255,7 +259,7 @@ function renderRevenueDashboard() {
       <div>
         <span class="summary-label">Faturamento realizado</span>
         <strong class="summary-value">${currency.format(total.actual)}</strong>
-        <p class="summary-sub">Em 22/12 · ${currency.format(total.daily)}</p>
+        <p class="summary-sub">Em 23/12 · ${currency.format(total.daily)}</p>
       </div>
       <strong class="total-rate">${percentage(total.attainment)} da meta</strong>
     </article>
@@ -283,7 +287,7 @@ function renderRevenueDashboard() {
     return `
       <article class="revenue-row">
         <div class="revenue-row-head">
-          <span class="revenue-channel-name"><img class="channel-logo goal-logo" src="${channels.find(c=>c.id===channel.id).logo}" alt="">${channel.name}<small class="data-note" style="display:block">22/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
+          <span class="revenue-channel-name"><img class="channel-logo goal-logo" src="${channels.find(c=>c.id===channel.id).logo}" alt="">${channel.name}<small class="data-note" style="display:block">23/12 · ${currency.format(channel.daily)}</small><small class="mc-note">Margem líquida · ${percentage(channel.margin)}</small></span>
           <span class="revenue-attainment">${percentage(channel.attainment)}</span>
         </div>
         <div class="revenue-bars" aria-label="${channel.name}: ${percentage(channel.attainment)} da meta realizada">
@@ -425,11 +429,11 @@ function openChannel(id) {
 
     <div class="channel-kpis">
       <div class="channel-kpi meta-monthly"><span>Meta mensal</span><strong>${currency.format(performance.goal)}</strong></div>
-      <div class="channel-kpi daily-needed"><span>Meta diária de 23 a 31/12</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
-      <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong><small>22/12: ${currency.format(performance.daily)}</small><small style="display:block">Falta: ${currency.format(performance.gap)}</small></div>
+      <div class="channel-kpi daily-needed"><span>Meta diária de 24 a 31/12</span><strong>${currency.format(performance.dailyGoal)}</strong></div>
+      <div class="channel-kpi actual"><span>Realizado</span><strong>${currency.format(performance.actual)}</strong><small>23/12: ${currency.format(performance.daily)}</small><small style="display:block">Falta: ${currency.format(performance.gap)}</small></div>
       <div class="channel-kpi attainment"><span>Atingimento</span><strong>${percentage(performance.attainment)}</strong></div>
       <div class="channel-kpi projection"><span>Projeção</span><strong>${currency.format(performance.projection)}</strong></div>
-      <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 22/12</span><strong>${percentage(performance.margin)}</strong></div>
+      <div class="channel-kpi mc-card"><span>Margem líquida · 01 a 23/12</span><strong>${percentage(performance.margin)}</strong></div>
     </div>
     ${renderDailyReport(performance)}
     <details class="abc">
@@ -524,7 +528,7 @@ const { actual, goal, attainment } = revenueDashboard.total;
 document.getElementById('homeRevenue').innerHTML = `
   <p>Faturamento acumulado</p>
   <strong>${currency.format(actual)}</strong>
-  <p>22/12: ${currency.format(totals.daily)} · Margem do mês: ${percentage(totals.margin)}</p>
+  <p>23/12: ${currency.format(totals.daily)} · Margem do mês: ${percentage(totals.margin)}</p>
   ${dailyReports ? `<dl class="home-daily">
     <div><dt>Ticket médio</dt><dd>${dailyMoney(dailyReports.all.total.ticket)}</dd></div>
     <div><dt>Ads${dailyReports.all.total.partial ? ' (parcial)' : dailyCPA.adsNote ? ' (provisório)' : ''}</dt><dd>${dailyMoney(dailyReports.all.total.ads)}</dd></div>
